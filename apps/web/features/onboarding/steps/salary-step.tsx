@@ -10,20 +10,20 @@ export function SalaryStep({ draft, update }: StepProps) {
 
   return (
     <div className="space-y-6">
-      <p className="text-sm leading-relaxed text-muted">
+      <p className="text-muted text-sm leading-relaxed">
         What salary are you aiming for? LPA means lakhs per annum. We use this to shape mission
         difficulty and career advice. It is a goal, not a promise.
       </p>
 
-      <div className="rounded-2xl border border-line bg-surface/70 p-6 text-center">
-        <span className="mx-auto grid h-11 w-11 place-items-center rounded-xl border border-warning/30 bg-warning/10 text-warning">
+      <div className="border-line bg-surface/70 rounded-2xl border p-6 text-center">
+        <span className="border-warning/30 bg-warning/10 text-warning mx-auto grid h-11 w-11 place-items-center rounded-xl border">
           <Coins className="h-5 w-5" aria-hidden="true" />
         </span>
-        <p className="mt-4 text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+        <p className="text-ink mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
           ₹{value}
-          <span className="ml-2 text-lg font-semibold text-muted">LPA</span>
+          <span className="text-muted ml-2 text-lg font-semibold">LPA</span>
         </p>
-        <p className="mt-2 text-xs text-muted">
+        <p className="text-muted mt-2 text-xs">
           {career
             ? `${career.title} roles in the catalog target ${career.salaryRangeLpa[0]}–${career.salaryRangeLpa[1]} LPA.`
             : 'Pick a career goal in the previous step to compare ranges.'}
@@ -41,9 +41,9 @@ export function SalaryStep({ draft, update }: StepProps) {
             step={1}
             value={value}
             onChange={(event) => update({ salaryAmbitionLpa: Number(event.target.value) })}
-            className="h-2 w-full cursor-pointer accent-primary"
+            className="accent-primary h-2 w-full cursor-pointer"
           />
-          <div className="mt-2 flex justify-between text-[11px] font-medium text-muted">
+          <div className="text-muted mt-2 flex justify-between text-[11px] font-medium">
             <span>4 LPA</span>
             <span>50 LPA</span>
           </div>
@@ -51,7 +51,7 @@ export function SalaryStep({ draft, update }: StepProps) {
       </div>
 
       <div>
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted">Quick picks</p>
+        <p className="text-muted text-xs font-semibold uppercase tracking-wider">Quick picks</p>
         <div className="mt-2 flex flex-wrap gap-2">
           {SALARY_AMBITIONS_LPA.map((amount) => (
             <button

@@ -26,7 +26,7 @@ export function Progress({
       aria-valuemax={100}
       aria-valuenow={percent}
       aria-label={label}
-      className={cn('h-2 w-full overflow-hidden rounded-full bg-surface-3', className)}
+      className={cn('bg-surface-3 h-2 w-full overflow-hidden rounded-full', className)}
     >
       <div
         className={cn('h-full rounded-full transition-[width] duration-700 ease-out', tones[tone])}

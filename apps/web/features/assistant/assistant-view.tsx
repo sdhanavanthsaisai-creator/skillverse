@@ -2,21 +2,8 @@
 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import Link from 'next/link';
-import {
-  AlertTriangle,
-  Compass,
-  RefreshCw,
-  Send,
-  Sparkles,
-  Square,
-  UserRound,
-} from 'lucide-react';
-import {
-  CAREER_MAP,
-  SKILL_MAP,
-  cn,
-  profileKnownSkillIds,
-} from '@skillverse/shared';
+import { AlertTriangle, Compass, RefreshCw, Send, Sparkles, Square, UserRound } from 'lucide-react';
+import { CAREER_MAP, SKILL_MAP, cn, profileKnownSkillIds } from '@skillverse/shared';
 import { Badge } from '@/components/ui/badge';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { Card, CardLabel, CardTitle } from '@/components/ui/card';
@@ -80,7 +67,11 @@ export function AssistantView() {
   const clearChat = () => {
     if (busy) stop();
     clear();
-    pushToast({ tone: 'info', title: 'Chat cleared', description: 'Start a new conversation any time.' });
+    pushToast({
+      tone: 'info',
+      title: 'Chat cleared',
+      description: 'Start a new conversation any time.',
+    });
   };
 
   const career = profile ? CAREER_MAP[profile.careerGoalId] : undefined;
@@ -105,20 +96,20 @@ export function AssistantView() {
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
         <Card className="flex min-h-[620px] flex-col p-0">
           {/* Chat header */}
-          <div className="flex items-center justify-between gap-3 border-b border-line/70 px-4 py-3.5 sm:px-5">
+          <div className="border-line/70 flex items-center justify-between gap-3 border-b px-4 py-3.5 sm:px-5">
             <div className="flex items-center gap-3">
-              <span className="relative grid h-9 w-9 place-items-center rounded-xl border border-secondary/35 bg-secondary/10 text-secondary">
+              <span className="border-secondary/35 bg-secondary/10 text-secondary relative grid h-9 w-9 place-items-center rounded-xl border">
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
                 {busy ? (
                   <span
-                    className="absolute inset-0 animate-pulse-ring rounded-xl bg-secondary/25"
+                    className="animate-pulse-ring bg-secondary/25 absolute inset-0 rounded-xl"
                     aria-hidden="true"
                   />
                 ) : null}
               </span>
               <div>
-                <p className="text-sm font-bold text-ink">SkillVerse AI Mentor</p>
-                <p className="text-[11px] text-muted">Gemini + your learning profile</p>
+                <p className="text-ink text-sm font-bold">SkillVerse AI Mentor</p>
+                <p className="text-muted text-[11px]">Gemini + your learning profile</p>
               </div>
             </div>
             <Badge tone={status === 'error' ? 'danger' : busy ? 'secondary' : 'success'}>
@@ -135,12 +126,12 @@ export function AssistantView() {
           >
             {messages.length === 0 ? (
               <div className="flex h-full flex-col items-center justify-center gap-4 py-6 text-center">
-                <span className="grid h-14 w-14 place-items-center rounded-2xl border border-primary/35 bg-primary/15 text-primary-soft">
+                <span className="border-primary/35 bg-primary/15 text-primary-soft grid h-14 w-14 place-items-center rounded-2xl border">
                   <Sparkles className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <div>
-                  <h2 className="text-lg font-bold text-ink">Ask your career mentor anything.</h2>
-                  <p className="mx-auto mt-1.5 max-w-md text-sm leading-relaxed text-muted">
+                  <h2 className="text-ink text-lg font-bold">Ask your career mentor anything.</h2>
+                  <p className="text-muted mx-auto mt-1.5 max-w-md text-sm leading-relaxed">
                     Get a personalized skill plan, check your gaps, or turn a goal into a roadmap.
                     Pick a starter question or type your own.
                   </p>
@@ -151,7 +142,7 @@ export function AssistantView() {
                       key={prompt}
                       type="button"
                       onClick={() => askPrompt(prompt)}
-                      className="rounded-xl border border-line bg-surface-2/50 px-3.5 py-3 text-left text-sm text-ink transition hover:border-primary/50 hover:bg-surface-2"
+                      className="border-line bg-surface-2/50 text-ink hover:border-primary/50 hover:bg-surface-2 rounded-xl border px-3.5 py-3 text-left text-sm transition"
                     >
                       {prompt}
                     </button>
@@ -166,7 +157,7 @@ export function AssistantView() {
           {error ? (
             <div
               role="alert"
-              className="mx-4 mb-2 flex items-start justify-between gap-3 rounded-xl border border-danger/40 bg-danger/10 px-3.5 py-3 text-sm text-danger sm:mx-5"
+              className="border-danger/40 bg-danger/10 text-danger mx-4 mb-2 flex items-start justify-between gap-3 rounded-xl border px-3.5 py-3 text-sm sm:mx-5"
             >
               <span className="flex items-start gap-2">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
@@ -176,7 +167,9 @@ export function AssistantView() {
                 <button
                   type="button"
                   onClick={() => {
-                    const lastUser = [...messages].reverse().find((message) => message.role === 'user');
+                    const lastUser = [...messages]
+                      .reverse()
+                      .find((message) => message.role === 'user');
                     if (lastUser) {
                       clear();
                       void sendMessage(lastUser.content);
@@ -191,7 +184,7 @@ export function AssistantView() {
           ) : null}
 
           {/* Composer */}
-          <form onSubmit={submit} className="border-t border-line/70 p-3.5 sm:p-4">
+          <form onSubmit={submit} className="border-line/70 border-t p-3.5 sm:p-4">
             {messages.length > 0 && !busy ? (
               <div className="no-scrollbar mb-3 flex gap-2 overflow-x-auto pb-1">
                 {SUGGESTED_PROMPTS.slice(1, 4).map((prompt) => (
@@ -199,7 +192,7 @@ export function AssistantView() {
                     key={prompt}
                     type="button"
                     onClick={() => askPrompt(prompt)}
-                    className="shrink-0 rounded-full border border-line bg-bg/50 px-3 py-1.5 text-[11px] font-medium text-muted transition hover:border-primary/45 hover:text-ink"
+                    className="border-line bg-bg/50 text-muted hover:border-primary/45 hover:text-ink shrink-0 rounded-full border px-3 py-1.5 text-[11px] font-medium transition"
                   >
                     {prompt}
                   </button>
@@ -220,10 +213,15 @@ export function AssistantView() {
                 maxLength={1500}
                 placeholder="Ask about skills, roadmaps, projects or interviews..."
                 disabled={busy}
-                className="min-h-[52px] flex-1 resize-none rounded-xl border border-line bg-bg/70 px-3.5 py-3 text-sm text-ink placeholder:text-muted/60 transition focus:border-primary/70 focus:outline-none focus:ring-2 focus:ring-primary/25 disabled:opacity-60"
+                className="border-line bg-bg/70 text-ink placeholder:text-muted/60 focus:border-primary/70 focus:ring-primary/25 min-h-[52px] flex-1 resize-none rounded-xl border px-3.5 py-3 text-sm transition focus:outline-none focus:ring-2 disabled:opacity-60"
               />
               {busy ? (
-                <Button variant="outline" onClick={stop} className="h-[52px] shrink-0" aria-label="Stop generating">
+                <Button
+                  variant="outline"
+                  onClick={stop}
+                  className="h-[52px] shrink-0"
+                  aria-label="Stop generating"
+                >
                   <Square className="h-4 w-4" aria-hidden="true" />
                   Stop
                 </Button>
@@ -234,7 +232,7 @@ export function AssistantView() {
                 </Button>
               )}
             </div>
-            <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted">
+            <p className="text-muted mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px]">
               <span>Enter sends, Shift + Enter adds a line.</span>
               {busy ? <Spinner className="h-3 w-3" label="Streaming answer..." /> : null}
             </p>
@@ -248,12 +246,12 @@ export function AssistantView() {
             {hydrated && profile ? (
               <>
                 <div className="mt-3 flex items-center gap-3">
-                  <span className="grid h-10 w-10 place-items-center rounded-xl border border-line bg-surface-2 text-muted">
+                  <span className="border-line bg-surface-2 text-muted grid h-10 w-10 place-items-center rounded-xl border">
                     <UserRound className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
                     <CardTitle className="truncate">{profile.fullName || 'Player'}</CardTitle>
-                    <p className="truncate text-xs text-muted">
+                    <p className="text-muted truncate text-xs">
                       {career ? career.title : profile.careerGoalId}
                     </p>
                   </div>
@@ -261,15 +259,17 @@ export function AssistantView() {
                 <dl className="mt-4 space-y-2.5 text-xs">
                   <div className="flex items-center justify-between gap-3">
                     <dt className="text-muted">Goal salary</dt>
-                    <dd className="font-semibold text-ink">{profile.salaryAmbitionLpa} LPA</dd>
+                    <dd className="text-ink font-semibold">{profile.salaryAmbitionLpa} LPA</dd>
                   </div>
                   <div className="flex items-center justify-between gap-3">
                     <dt className="text-muted">Known skills</dt>
-                    <dd className="font-semibold text-ink">{knownSkills.length}</dd>
+                    <dd className="text-ink font-semibold">{knownSkills.length}</dd>
                   </div>
                   <div className="flex items-center justify-between gap-3">
                     <dt className="text-muted">Daily time</dt>
-                    <dd className="font-semibold text-ink">{profile.preferences.dailyMinutes} min</dd>
+                    <dd className="text-ink font-semibold">
+                      {profile.preferences.dailyMinutes} min
+                    </dd>
                   </div>
                 </dl>
                 {knownSkills.length > 0 ? (
@@ -277,7 +277,7 @@ export function AssistantView() {
                     {knownSkills.slice(0, 6).map((skillId) => (
                       <span
                         key={skillId}
-                        className="rounded-full border border-line bg-bg/50 px-2.5 py-1 text-[11px] text-muted"
+                        className="border-line bg-bg/50 text-muted rounded-full border px-2.5 py-1 text-[11px]"
                       >
                         {SKILL_MAP[skillId]?.name ?? skillId}
                       </span>
@@ -286,14 +286,14 @@ export function AssistantView() {
                 ) : null}
                 <Link
                   href="/onboarding"
-                  className="mt-4 inline-flex text-xs font-semibold text-secondary hover:underline"
+                  className="text-secondary mt-4 inline-flex text-xs font-semibold hover:underline"
                 >
                   Update my profile →
                 </Link>
               </>
             ) : (
               <>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
+                <p className="text-muted mt-2 text-sm leading-relaxed">
                   The mentor does not know your skills yet. Finish onboarding so answers match your
                   goal, level and time budget.
                 </p>
@@ -307,25 +307,26 @@ export function AssistantView() {
 
           <Card>
             <CardLabel>How answers work</CardLabel>
-            <ul className="mt-3 space-y-2.5 text-xs leading-relaxed text-muted">
+            <ul className="text-muted mt-3 space-y-2.5 text-xs leading-relaxed">
               <li>
-                Your message goes to the server route <code className="text-secondary">/api/ai/chat</code>.
-                The Gemini key never reaches the browser.
+                Your message goes to the server route{' '}
+                <code className="text-secondary">/api/ai/chat</code>. The Gemini key never reaches
+                the browser.
               </li>
               <li>
-                Answers stream back with typing animation. Skill cards and career analysis come
-                from the same backend response.
+                Answers stream back with typing animation. Skill cards and career analysis come from
+                the same backend response.
               </li>
               <li>
-                Source links appear when the server enables Google Search grounding
-                (<code className="text-secondary">GEMINI_GROUNDING=true</code>).
+                Source links appear when the server enables Google Search grounding (
+                <code className="text-secondary">GEMINI_GROUNDING=true</code>).
               </li>
             </ul>
           </Card>
 
           <Card className={cn('border-primary/30 bg-primary/[0.06]')}>
             <CardTitle>Turn advice into XP</CardTitle>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
+            <p className="text-muted mt-2 text-sm leading-relaxed">
               Open your roadmap, then enter a world and finish the mission for your next skill.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">

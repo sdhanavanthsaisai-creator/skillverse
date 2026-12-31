@@ -105,7 +105,9 @@ export function draftToProfile(draft: OnboardingDraft): StudentProfile {
 export function validateStep(step: number, draft: OnboardingDraft): string | null {
   switch (step) {
     case 0:
-      return draft.fullName.trim().length >= 2 ? null : 'Enter your full name (at least 2 characters).';
+      return draft.fullName.trim().length >= 2
+        ? null
+        : 'Enter your full name (at least 2 characters).';
     case 1:
       if (draft.college.trim().length < 2) return 'Enter your college name.';
       if (!draft.academicYear) return 'Select your current academic year.';

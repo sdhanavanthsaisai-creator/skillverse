@@ -14,8 +14,8 @@ export function AuthCard({
 }) {
   return (
     <div className="panel p-6 sm:p-8">
-      <h1 className="text-2xl font-bold tracking-tight text-ink">{title}</h1>
-      <p className="mt-1.5 text-sm leading-relaxed text-muted">{subtitle}</p>
+      <h1 className="text-ink text-2xl font-bold tracking-tight">{title}</h1>
+      <p className="text-muted mt-1.5 text-sm leading-relaxed">{subtitle}</p>
       <div className="mt-6">{children}</div>
     </div>
   );
@@ -80,10 +80,10 @@ export function GoogleButton({
 
 export function AuthDivider() {
   return (
-    <div className="flex items-center gap-3 py-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
-      <span className="h-px flex-1 bg-line" aria-hidden="true" />
+    <div className="text-muted flex items-center gap-3 py-4 text-[11px] font-semibold uppercase tracking-[0.18em]">
+      <span className="bg-line h-px flex-1" aria-hidden="true" />
       or continue with email
-      <span className="h-px flex-1 bg-line" aria-hidden="true" />
+      <span className="bg-line h-px flex-1" aria-hidden="true" />
     </div>
   );
 }

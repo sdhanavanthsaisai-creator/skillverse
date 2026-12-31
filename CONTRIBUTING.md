@@ -7,12 +7,12 @@ stays stable and every change is easy to review.
 
 ## 1. Branching model
 
-| Branch | Purpose | Rules |
-| --- | --- | --- |
-| `main` | Always stable and deployable | Only updated through reviewed pull requests from `develop` |
-| `develop` | Integration branch for the next milestone | Feature branches merge here first |
-| `feature/<short-name>` | One feature or fix | Branch from `develop`, keep it small and focused |
-| `fix/<short-name>` | Bug fixes | Branch from `develop` (or `main` for urgent hotfixes) |
+| Branch                 | Purpose                                   | Rules                                                      |
+| ---------------------- | ----------------------------------------- | ---------------------------------------------------------- |
+| `main`                 | Always stable and deployable              | Only updated through reviewed pull requests from `develop` |
+| `develop`              | Integration branch for the next milestone | Feature branches merge here first                          |
+| `feature/<short-name>` | One feature or fix                        | Branch from `develop`, keep it small and focused           |
+| `fix/<short-name>`     | Bug fixes                                 | Branch from `develop` (or `main` for urgent hotfixes)      |
 
 ### Workflow
 
@@ -45,7 +45,7 @@ When a milestone is ready, open a pull request from `develop` into `main`. Never
 
 - Use the imperative mood: `add mission timer`, not `added` or `adds`.
 - Keep the first line under 72 characters.
-- Explain *why* in the body when the change is not obvious.
+- Explain _why_ in the body when the change is not obvious.
 - One logical change per commit.
 
 Examples:

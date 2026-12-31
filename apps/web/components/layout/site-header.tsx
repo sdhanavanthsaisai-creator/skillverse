@@ -18,7 +18,7 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/60 bg-bg/80 backdrop-blur-xl">
+    <header className="border-line/60 bg-bg/80 sticky top-0 z-50 border-b backdrop-blur-xl">
       <div className="mx-auto flex h-[72px] w-full max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
         <Logo />
 
@@ -27,7 +27,7 @@ export function SiteHeader() {
             <Link
               key={link.href}
               href={link.href}
-              className="rounded-lg px-3.5 py-2 text-sm font-medium text-muted transition hover:bg-surface-2/70 hover:text-ink"
+              className="text-muted hover:bg-surface-2/70 hover:text-ink rounded-lg px-3.5 py-2 text-sm font-medium transition"
             >
               {link.label}
             </Link>
@@ -45,7 +45,7 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="grid h-10 w-10 place-items-center rounded-xl border border-line bg-surface/70 text-ink transition hover:border-primary/50 lg:hidden"
+          className="border-line bg-surface/70 text-ink hover:border-primary/50 grid h-10 w-10 place-items-center rounded-xl border transition lg:hidden"
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
           aria-controls="mobile-navigation"
@@ -63,15 +63,18 @@ export function SiteHeader() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.22, ease: 'easeOut' }}
-            className="overflow-hidden border-t border-line/60 bg-bg/95 lg:hidden"
+            className="border-line/60 bg-bg/95 overflow-hidden border-t lg:hidden"
           >
-            <nav className="mx-auto flex w-full max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6" aria-label="Mobile navigation">
+            <nav
+              className="mx-auto flex w-full max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6"
+              aria-label="Mobile navigation"
+            >
               {NAV_LINKS.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="rounded-xl px-3 py-3 text-sm font-medium text-ink transition hover:bg-surface-2"
+                  className="text-ink hover:bg-surface-2 rounded-xl px-3 py-3 text-sm font-medium transition"
                 >
                   {link.label}
                 </Link>

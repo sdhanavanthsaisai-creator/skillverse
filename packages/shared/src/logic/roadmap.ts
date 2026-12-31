@@ -1,11 +1,6 @@
 import { CAREER_MAP } from '../constants/careers';
 import { SKILLS, SKILL_MAP } from '../constants/skills';
-import type {
-  CareerGoal,
-  RoadmapPlan,
-  RoadmapSkillEntry,
-  RoadmapSkillStatus,
-} from '../types';
+import type { CareerGoal, RoadmapPlan, RoadmapSkillEntry, RoadmapSkillStatus } from '../types';
 
 /** All skills required for a career, including prerequisites, in catalog order. */
 export function getCareerClosure(careerGoalId: string): string[] {
@@ -44,9 +39,7 @@ function defaultReason(skillId: string, status: RoadmapSkillStatus, careerTitle:
   const name = skill ? skill.name : skillId;
   if (status === 'known') return `You already know ${name}. Use it as a foundation.`;
   if (status === 'locked') {
-    const prereqs = (skill?.prerequisites ?? [])
-      .map((id) => SKILL_MAP[id]?.name ?? id)
-      .join(', ');
+    const prereqs = (skill?.prerequisites ?? []).map((id) => SKILL_MAP[id]?.name ?? id).join(', ');
     return `Finish ${prereqs || 'the earlier skills'} first to unlock ${name}.`;
   }
   return `${careerTitle} roles need ${name}. Start this skill next.`;

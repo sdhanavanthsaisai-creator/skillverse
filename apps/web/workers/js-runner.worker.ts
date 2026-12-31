@@ -54,7 +54,8 @@ function deepEqual(a: unknown, b: unknown): boolean {
   const keysB = Object.keys(recordB);
   if (keysA.length !== keysB.length) return false;
   return keysA.every(
-    (key) => Object.prototype.hasOwnProperty.call(recordB, key) && deepEqual(recordA[key], recordB[key]),
+    (key) =>
+      Object.prototype.hasOwnProperty.call(recordB, key) && deepEqual(recordA[key], recordB[key]),
   );
 }
 

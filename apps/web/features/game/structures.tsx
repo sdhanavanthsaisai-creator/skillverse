@@ -13,11 +13,7 @@ export function Structures({ world }: { world: WorldSpec }) {
   return (
     <group>
       {world.structures.map((structure) => (
-        <Structure
-          key={structure.id}
-          structure={structure}
-          theme={world.theme}
-        />
+        <Structure key={structure.id} structure={structure} theme={world.theme} />
       ))}
     </group>
   );
@@ -140,7 +136,11 @@ function Campfire() {
       {[0, 1, 2, 3].map((index) => (
         <mesh
           key={index}
-          position={[Math.cos((index * Math.PI) / 2) * 0.42, 0.22, Math.sin((index * Math.PI) / 2) * 0.42]}
+          position={[
+            Math.cos((index * Math.PI) / 2) * 0.42,
+            0.22,
+            Math.sin((index * Math.PI) / 2) * 0.42,
+          ]}
           rotation={[Math.PI / 2, 0, (index * Math.PI) / 4]}
           castShadow
         >
@@ -154,9 +154,21 @@ function Campfire() {
       </mesh>
       <mesh ref={flameRef} position={[0, 0.75, 0]}>
         <coneGeometry args={[0.34, 0.95, 6]} />
-        <meshStandardMaterial color="#FFC46B" emissive="#FF8A3D" emissiveIntensity={1.6} roughness={0.4} />
+        <meshStandardMaterial
+          color="#FFC46B"
+          emissive="#FF8A3D"
+          emissiveIntensity={1.6}
+          roughness={0.4}
+        />
       </mesh>
-      <pointLight ref={lightRef} position={[0, 1.3, 0]} color="#FFA24D" intensity={14} distance={9} decay={2} />
+      <pointLight
+        ref={lightRef}
+        position={[0, 1.3, 0]}
+        color="#FFA24D"
+        intensity={14}
+        distance={9}
+        decay={2}
+      />
     </group>
   );
 }
@@ -223,7 +235,12 @@ function Terminal({ color, accent }: { color: string; accent: string }) {
       </mesh>
       <mesh ref={screenRef} position={[0, 1.75, -0.18]}>
         <boxGeometry args={[1.1, 0.72, 0.05]} />
-        <meshStandardMaterial color="#0E1633" emissive={accent} emissiveIntensity={1} roughness={0.3} />
+        <meshStandardMaterial
+          color="#0E1633"
+          emissive={accent}
+          emissiveIntensity={1}
+          roughness={0.3}
+        />
       </mesh>
       <mesh position={[0, 1.15, 0.22]}>
         <boxGeometry args={[1.0, 0.06, 0.34]} />

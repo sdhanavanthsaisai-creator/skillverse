@@ -67,7 +67,11 @@ export function OnboardingWizard() {
     completeOnboarding(nextProfile);
     // Best-effort account sync. Local progress is the source of truth for guests.
     void syncProfileToSupabase(nextProfile);
-    pushToast({ tone: 'success', title: 'Profile ready', description: 'Your player hub is now personal.' });
+    pushToast({
+      tone: 'success',
+      title: 'Profile ready',
+      description: 'Your player hub is now personal.',
+    });
     router.push('/dashboard');
   };
 
@@ -104,25 +108,28 @@ export function OnboardingWizard() {
 
   return (
     <div className="panel overflow-hidden">
-      <div className="border-b border-line/70 bg-surface-2/40 px-5 pb-5 pt-5 sm:px-7">
+      <div className="border-line/70 bg-surface-2/40 border-b px-5 pb-5 pt-5 sm:px-7">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="label-caps text-secondary">
               Step {step + 1} of {ONBOARDING_STEPS.length}
             </p>
-            <h1 className="mt-1 text-xl font-bold tracking-tight text-ink sm:text-2xl">
+            <h1 className="text-ink mt-1 text-xl font-bold tracking-tight sm:text-2xl">
               {stepInfo.label} details
             </h1>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/35 bg-primary/10 px-3 py-1.5 text-xs font-medium text-[#C4BBFF]">
-            <Sparkles className="h-3.5 w-3.5 text-secondary" aria-hidden="true" />
+          <span className="border-primary/35 bg-primary/10 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium text-[#C4BBFF]">
+            <Sparkles className="text-secondary h-3.5 w-3.5" aria-hidden="true" />
             Builds your AI roadmap
           </span>
         </div>
 
         <Progress className="mt-4" value={progress} label="Onboarding progress" />
 
-        <ol className="mt-4 hidden items-center justify-between gap-1 sm:flex" aria-label="Onboarding steps">
+        <ol
+          className="mt-4 hidden items-center justify-between gap-1 sm:flex"
+          aria-label="Onboarding steps"
+        >
           {ONBOARDING_STEPS.map((item, index) => {
             const done = index < step;
             const current = index === step;
@@ -172,14 +179,14 @@ export function OnboardingWizard() {
           {error ? (
             <p
               role="alert"
-              className="mt-5 rounded-xl border border-danger/40 bg-danger/10 px-3.5 py-3 text-sm font-medium text-danger"
+              className="border-danger/40 bg-danger/10 text-danger mt-5 rounded-xl border px-3.5 py-3 text-sm font-medium"
             >
               {error}
             </p>
           ) : null}
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-line/70 bg-surface-2/30 px-5 py-4 sm:px-7">
+        <div className="border-line/70 bg-surface-2/30 flex items-center justify-between gap-3 border-t px-5 py-4 sm:px-7">
           <Button variant="ghost" onClick={goBack} disabled={step === 0 || submitting}>
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back

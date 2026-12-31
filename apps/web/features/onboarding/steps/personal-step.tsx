@@ -20,8 +20,8 @@ export function PersonalStep({ draft, update }: StepProps) {
       </Field>
 
       <div>
-        <p className="text-sm font-medium text-ink">Choose your avatar</p>
-        <p className="mt-1 text-xs text-muted">A voxel badge for your player card.</p>
+        <p className="text-ink text-sm font-medium">Choose your avatar</p>
+        <p className="text-muted mt-1 text-xs">A voxel badge for your player card.</p>
         <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-6">
           {AVATAR_IDS.map((id: AvatarId) => {
             const style = AVATAR_STYLES[id];
@@ -44,7 +44,7 @@ export function PersonalStep({ draft, update }: StepProps) {
                   style={{ backgroundColor: style.color, boxShadow: `0 4px 0 ${style.shadow}` }}
                   aria-hidden="true"
                 />
-                <span className="text-xs font-medium text-ink">{style.label}</span>
+                <span className="text-ink text-xs font-medium">{style.label}</span>
               </button>
             );
           })}

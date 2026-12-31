@@ -42,7 +42,13 @@ export interface VoxelWorldOptions {
 }
 
 /** Height (in blocks) of the terrain column at world position (x, z). */
-export function terrainHeightAt(x: number, z: number, size: number, flatRadius: number, seed = 0): number {
+export function terrainHeightAt(
+  x: number,
+  z: number,
+  size: number,
+  flatRadius: number,
+  seed = 0,
+): number {
   const half = size / 2;
   const cellX = Math.floor(x + half);
   const cellZ = Math.floor(z + half);

@@ -22,15 +22,7 @@ export function Npcs({ world }: { world: WorldSpec }) {
   );
 }
 
-function Npc({
-  npc,
-  spawn,
-  accent,
-}: {
-  npc: NpcSpec;
-  spawn: WorldSpec['spawn'];
-  accent: string;
-}) {
+function Npc({ npc, spawn, accent }: { npc: NpcSpec; spawn: WorldSpec['spawn']; accent: string }) {
   const groupRef = useRef<THREE.Group>(null);
   const leftArmRef = useRef<THREE.Mesh>(null);
   const reduceMotion = usePrefersReducedMotion();
@@ -55,7 +47,8 @@ function Npc({
       groupRef.current.position.y = GROUND_Y + Math.sin(time * 1.6 + npc.position[0]) * 0.035;
     }
     if (leftArmRef.current) {
-      leftArmRef.current.rotation.x = Math.sin(time * 1.5 + npc.position[1]) * 0.16 - (talking ? 0.9 : 0);
+      leftArmRef.current.rotation.x =
+        Math.sin(time * 1.5 + npc.position[1]) * 0.16 - (talking ? 0.9 : 0);
     }
   });
 
@@ -119,14 +112,22 @@ function Npc({
         </mesh>
       ) : null}
 
-      <Html position={[0, 2.85, 0]} center distanceFactor={15} zIndexRange={[20, 0]} style={{ pointerEvents: 'none' }}>
+      <Html
+        position={[0, 2.85, 0]}
+        center
+        distanceFactor={15}
+        zIndexRange={[20, 0]}
+        style={{ pointerEvents: 'none' }}
+      >
         <div className="flex -translate-y-1 flex-col items-center gap-1 whitespace-nowrap">
-          <div className="rounded-xl border border-line bg-bg/90 px-3 py-1.5 text-center shadow-card">
-            <p className="text-[13px] font-bold leading-tight text-ink">
+          <div className="border-line bg-bg/90 shadow-card rounded-xl border px-3 py-1.5 text-center">
+            <p className="text-ink text-[13px] font-bold leading-tight">
               {npc.name}
               {missionDone ? ' ✓' : ''}
             </p>
-            <p className="text-[10px] font-medium uppercase tracking-wider text-muted">{npc.role}</p>
+            <p className="text-muted text-[10px] font-medium uppercase tracking-wider">
+              {npc.role}
+            </p>
           </div>
         </div>
       </Html>

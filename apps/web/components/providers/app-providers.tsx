@@ -17,7 +17,10 @@ export function AppProviders({ children }: { children: ReactNode }) {
 
     const hydrate = async () => {
       try {
-        await Promise.all([usePlayerStore.persist.rehydrate(), useMissionStore.persist.rehydrate()]);
+        await Promise.all([
+          usePlayerStore.persist.rehydrate(),
+          useMissionStore.persist.rehydrate(),
+        ]);
       } catch (error) {
         console.warn('Store rehydration failed:', error);
       }

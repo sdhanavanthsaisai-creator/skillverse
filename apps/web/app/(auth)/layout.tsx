@@ -11,10 +11,13 @@ const HIGHLIGHTS = [
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[1.02fr_0.98fr]">
-      <aside className="relative hidden overflow-hidden border-r border-line/60 bg-surface/40 p-10 lg:flex lg:flex-col lg:justify-between xl:p-14">
-        <div className="pointer-events-none absolute inset-0 bg-grid-voxel opacity-40" aria-hidden="true" />
+      <aside className="border-line/60 bg-surface/40 relative hidden overflow-hidden border-r p-10 lg:flex lg:flex-col lg:justify-between xl:p-14">
         <div
-          className="pointer-events-none absolute -left-24 top-1/3 h-80 w-80 rounded-full bg-primary/20 blur-3xl"
+          className="bg-grid-voxel pointer-events-none absolute inset-0 opacity-40"
+          aria-hidden="true"
+        />
+        <div
+          className="bg-primary/20 pointer-events-none absolute -left-24 top-1/3 h-80 w-80 rounded-full blur-3xl"
           aria-hidden="true"
         />
         <div className="relative">
@@ -23,7 +26,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
 
         <div className="relative max-w-md space-y-6">
           <p className="label-caps text-secondary">Your player hub</p>
-          <h1 className="text-4xl font-bold leading-tight tracking-tight text-ink">
+          <h1 className="text-ink text-4xl font-bold leading-tight tracking-tight">
             Stop watching courses.{' '}
             <span className="text-gradient-brand">Start playing your way to your career.</span>
           </h1>
@@ -31,8 +34,11 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
             {HIGHLIGHTS.map((item) => {
               const Icon = item.icon;
               return (
-                <li key={item.text} className="flex items-start gap-3 text-sm leading-relaxed text-muted">
-                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-line bg-bg/70 text-secondary">
+                <li
+                  key={item.text}
+                  className="text-muted flex items-start gap-3 text-sm leading-relaxed"
+                >
+                  <span className="border-line bg-bg/70 text-secondary mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg border">
                     <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                   {item.text}
@@ -42,7 +48,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           </ul>
         </div>
 
-        <p className="relative text-xs text-muted">
+        <p className="text-muted relative text-xs">
           Progress saves on this device. Sign in to keep your profile with your account.
         </p>
       </aside>

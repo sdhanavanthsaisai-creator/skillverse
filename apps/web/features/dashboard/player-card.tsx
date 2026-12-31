@@ -42,41 +42,43 @@ export function PlayerCard({
           {profile.fullName.trim().charAt(0).toUpperCase() || 'S'}
         </span>
         <div className="min-w-0">
-          <p className="truncate text-lg font-bold text-ink">{profile.fullName || 'Player'}</p>
-          <p className="truncate text-sm text-muted">
-            {career ? career.title : 'Career explorer'}
-          </p>
-          <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-secondary">
+          <p className="text-ink truncate text-lg font-bold">{profile.fullName || 'Player'}</p>
+          <p className="text-muted truncate text-sm">{career ? career.title : 'Career explorer'}</p>
+          <p className="text-secondary mt-1 text-xs font-semibold uppercase tracking-wider">
             LVL {level} · {levelTitle(level)}
           </p>
         </div>
       </div>
 
       <div className="mt-5">
-        <div className="flex items-center justify-between text-xs text-muted">
-          <span className="inline-flex items-center gap-1.5 font-semibold text-ink">
-            <Zap className="h-3.5 w-3.5 text-primary-soft" aria-hidden="true" />
+        <div className="text-muted flex items-center justify-between text-xs">
+          <span className="text-ink inline-flex items-center gap-1.5 font-semibold">
+            <Zap className="text-primary-soft h-3.5 w-3.5" aria-hidden="true" />
             {formatNumber(xp)} XP
           </span>
-          <span>{xpForNextLevel(xp)} XP to level {level + 1}</span>
+          <span>
+            {xpForNextLevel(xp)} XP to level {level + 1}
+          </span>
         </div>
         <Progress className="mt-2" value={levelProgress(xp) * 100} label="Level progress" />
       </div>
 
-      <div className="mt-4 flex items-center justify-between rounded-xl border border-line bg-surface-2/60 px-3.5 py-2.5">
-        <span className="inline-flex items-center gap-2 text-sm text-ink">
+      <div className="border-line bg-surface-2/60 mt-4 flex items-center justify-between rounded-xl border px-3.5 py-2.5">
+        <span className="text-ink inline-flex items-center gap-2 text-sm">
           <Flame
-            className={streakAlive ? 'h-4 w-4 text-warning' : 'h-4 w-4 text-muted'}
+            className={streakAlive ? 'text-warning h-4 w-4' : 'text-muted h-4 w-4'}
             aria-hidden="true"
           />
           {streak} day streak
         </span>
-        <span className="text-xs text-muted">{streakAlive ? 'Active today' : 'Play today to start'}</span>
+        <span className="text-muted text-xs">
+          {streakAlive ? 'Active today' : 'Play today to start'}
+        </span>
       </div>
 
       <Link
         href="/onboarding"
-        className="mt-4 inline-flex text-xs font-semibold text-secondary hover:underline"
+        className="text-secondary mt-4 inline-flex text-xs font-semibold hover:underline"
       >
         Edit profile and goals →
       </Link>

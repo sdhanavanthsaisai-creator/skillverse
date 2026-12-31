@@ -59,7 +59,11 @@ export function SignupForm() {
       });
 
       if (data.session) {
-        pushToast({ tone: 'success', title: 'Account created', description: 'Let us build your roadmap.' });
+        pushToast({
+          tone: 'success',
+          title: 'Account created',
+          description: 'Let us build your roadmap.',
+        });
         router.push(next);
         router.refresh();
         return;
@@ -91,13 +95,20 @@ export function SignupForm() {
   };
 
   return (
-    <AuthCard title="Create your player account" subtitle="Start free. Build your roadmap in two minutes.">
+    <AuthCard
+      title="Create your player account"
+      subtitle="Start free. Build your roadmap in two minutes."
+    >
       <div className="space-y-4">
         {!configured ? <FormMessage tone="info">{setupMessage}</FormMessage> : null}
         {error ? <FormMessage tone="error">{error}</FormMessage> : null}
         {notice ? <FormMessage tone="success">{notice}</FormMessage> : null}
 
-        <GoogleButton onClick={handleGoogle} loading={loading === 'google'} disabled={Boolean(loading)} />
+        <GoogleButton
+          onClick={handleGoogle}
+          loading={loading === 'google'}
+          disabled={Boolean(loading)}
+        />
         <AuthDivider />
 
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
@@ -140,7 +151,7 @@ export function SignupForm() {
               <button
                 type="button"
                 onClick={() => setShowPassword((value) => !value)}
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-muted transition hover:text-ink"
+                className="text-muted hover:text-ink absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 transition"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -149,14 +160,18 @@ export function SignupForm() {
           </Field>
 
           <Button type="submit" className="w-full" disabled={Boolean(loading)}>
-            {loading === 'email' ? <Spinner /> : <UserPlus className="h-4 w-4" aria-hidden="true" />}
+            {loading === 'email' ? (
+              <Spinner />
+            ) : (
+              <UserPlus className="h-4 w-4" aria-hidden="true" />
+            )}
             Create account
           </Button>
         </form>
 
-        <p className="text-center text-sm text-muted">
+        <p className="text-muted text-center text-sm">
           Already playing?{' '}
-          <Link href="/login" className="font-semibold text-primary-soft hover:underline">
+          <Link href="/login" className="text-primary-soft font-semibold hover:underline">
             Sign in
           </Link>
         </p>

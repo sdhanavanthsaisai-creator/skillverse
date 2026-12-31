@@ -1,6 +1,7 @@
 type ClassDictionary = Record<string, boolean | null | undefined>;
 
-export type ClassValue = string | number | null | undefined | false | ClassDictionary | ClassValue[];
+export type ClassValue =
+  string | number | null | undefined | false | ClassDictionary | ClassValue[];
 
 /** Join conditional class names without extra dependencies. */
 export function cn(...inputs: ClassValue[]): string {

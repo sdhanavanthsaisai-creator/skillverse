@@ -49,12 +49,12 @@ shared packages are source-only workspace packages compiled by Next.js through
 
 ## 2. Monorepo layout
 
-| Workspace | Package | Responsibility |
-| --- | --- | --- |
-| `apps/web` | `@skillverse/web` | Next.js app: UI, API routes, stores, services, worker |
-| `packages/shared` | `@skillverse/shared` | Types, catalogs, level/XP math, roadmap builder, achievements, formatting, `cn` |
-| `packages/game-schema` | `@skillverse/game-schema` | Zod `WorldSpec` schema, validation, built-in worlds and missions |
-| `packages/game-engine` | `@skillverse/game-engine` | Pure voxel terrain generation, collision, movement and interaction |
+| Workspace              | Package                   | Responsibility                                                                  |
+| ---------------------- | ------------------------- | ------------------------------------------------------------------------------- |
+| `apps/web`             | `@skillverse/web`         | Next.js app: UI, API routes, stores, services, worker                           |
+| `packages/shared`      | `@skillverse/shared`      | Types, catalogs, level/XP math, roadmap builder, achievements, formatting, `cn` |
+| `packages/game-schema` | `@skillverse/game-schema` | Zod `WorldSpec` schema, validation, built-in worlds and missions                |
+| `packages/game-engine` | `@skillverse/game-engine` | Pure voxel terrain generation, collision, movement and interaction              |
 
 Dependency direction is strictly one way:
 
@@ -148,12 +148,12 @@ Player store (Zustand + localStorage)
 
 ### State management
 
-| Store | Persisted | Holds |
-| --- | --- | --- |
-| `player-store` | Yes (`skillverse-player`) | profile, xp, streak, lastActiveDay, completedMissions, skillsDemonstrated, achievements, visitedWorlds, roadmap, history, chats |
-| `game-store` | No | active world, mode, nearby interactable, active NPC/dialogue, paused |
-| `mission-store` | Yes (`skillverse-missions`) | per-mission code drafts and last run summary (not full test payloads) |
-| `ui-store` | No | toasts, mobile sidebar, hydrated flag |
+| Store           | Persisted                   | Holds                                                                                                                           |
+| --------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `player-store`  | Yes (`skillverse-player`)   | profile, xp, streak, lastActiveDay, completedMissions, skillsDemonstrated, achievements, visitedWorlds, roadmap, history, chats |
+| `game-store`    | No                          | active world, mode, nearby interactable, active NPC/dialogue, paused                                                            |
+| `mission-store` | Yes (`skillverse-missions`) | per-mission code drafts and last run summary (not full test payloads)                                                           |
+| `ui-store`      | No                          | toasts, mobile sidebar, hydrated flag                                                                                           |
 
 The player store uses `persist` with `version` and `onRehydrateStorage` to set `hydrated`, so
 screens render skeletons until local data is loaded and never cause hydration mismatches.
@@ -285,15 +285,15 @@ Test results panel ──▶ on all pass: player store reward actions
 
 ## 9. Security decisions
 
-| Risk | Control |
-| --- | --- |
-| API key exposure | Gemini key only read in server modules; no `NEXT_PUBLIC_` prefix |
-| Prompt injection through profile | Profile and code are labelled as data; system rules are server-side |
-| Executing untrusted code on the server | Only student JS runs, in a browser Web Worker; no server code execution |
-| Malicious AI world spec | Zod schema, bounds, id normalization, JSON-only test inputs |
-| XSS in AI answers | Answers render as text in React (no HTML injection) |
-| Unauthorized data access | Supabase RLS policies per user; anon key only |
-| Rate-limit burn | Request size and message count limits on every route; single upstream call per request |
+| Risk                                   | Control                                                                                |
+| -------------------------------------- | -------------------------------------------------------------------------------------- |
+| API key exposure                       | Gemini key only read in server modules; no `NEXT_PUBLIC_` prefix                       |
+| Prompt injection through profile       | Profile and code are labelled as data; system rules are server-side                    |
+| Executing untrusted code on the server | Only student JS runs, in a browser Web Worker; no server code execution                |
+| Malicious AI world spec                | Zod schema, bounds, id normalization, JSON-only test inputs                            |
+| XSS in AI answers                      | Answers render as text in React (no HTML injection)                                    |
+| Unauthorized data access               | Supabase RLS policies per user; anon key only                                          |
+| Rate-limit burn                        | Request size and message count limits on every route; single upstream call per request |
 
 ---
 

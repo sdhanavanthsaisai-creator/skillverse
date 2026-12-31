@@ -16,18 +16,18 @@ This is the foundation sprint: a working monorepo with the full frontend, the 3D
 the API layer and the database schema. The application builds and runs. AI features activate when
 a Gemini API key is present; the rest works without one.
 
-| Area | Route | Status |
-| --- | --- | --- |
-| Landing page | `/` | Animated 3D voxel hero, features, how it works, skill showcase, footer |
-| Auth | `/login`, `/signup`, `/forgot-password`, `/reset-password` | Supabase Auth UI with Google button, loading, error and success states |
-| Onboarding | `/onboarding` | Six validated steps, animated transitions, searchable skill picker |
-| AI Career Assistant | `/assistant` | Streaming SSE chat, skill cards, career analysis, citations (with grounding) |
-| Dashboard | `/dashboard` | Level, XP, streak, readiness, learning path, next mission, chart, achievements |
-| Skill Roadmap | `/roadmap` | Interactive node graph with prerequisites and mission inspector |
-| 3D Game World | `/world` | Playable voxel world: WASD, mouse camera, NPCs, mission beacons, HUD, pause menu |
-| NPC dialogue | in `/world` | Interaction prompt, typewriter dialogue, accept mission |
-| Coding missions | `/missions`, `/missions/[missionId]` | Brief, Monaco editor, console, tests, AI hints, Run / Submit / Reset |
-| Profile | `/profile` | XP, badges, demonstrated skills, worlds, projects, history, reset |
+| Area                | Route                                                      | Status                                                                           |
+| ------------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Landing page        | `/`                                                        | Animated 3D voxel hero, features, how it works, skill showcase, footer           |
+| Auth                | `/login`, `/signup`, `/forgot-password`, `/reset-password` | Supabase Auth UI with Google button, loading, error and success states           |
+| Onboarding          | `/onboarding`                                              | Six validated steps, animated transitions, searchable skill picker               |
+| AI Career Assistant | `/assistant`                                               | Streaming SSE chat, skill cards, career analysis, citations (with grounding)     |
+| Dashboard           | `/dashboard`                                               | Level, XP, streak, readiness, learning path, next mission, chart, achievements   |
+| Skill Roadmap       | `/roadmap`                                                 | Interactive node graph with prerequisites and mission inspector                  |
+| 3D Game World       | `/world`                                                   | Playable voxel world: WASD, mouse camera, NPCs, mission beacons, HUD, pause menu |
+| NPC dialogue        | in `/world`                                                | Interaction prompt, typewriter dialogue, accept mission                          |
+| Coding missions     | `/missions`, `/missions/[missionId]`                       | Brief, Monaco editor, console, tests, AI hints, Run / Submit / Reset             |
+| Profile             | `/profile`                                                 | XP, badges, demonstrated skills, worlds, projects, history, reset                |
 
 ### Honest notes about runtimes and AI
 
@@ -127,15 +127,15 @@ To try the full flow without any keys: open `/onboarding`, finish the six steps,
 
 ### Scripts
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Start Next.js dev server on port 3000 |
-| `npm run build` | Production build (must pass before every push) |
-| `npm run start` | Serve the production build |
-| `npm run lint` | ESLint (Next.js core web vitals + TypeScript rules) |
-| `npm run typecheck` | TypeScript check without emitting files |
-| `npm run format` | Format the repo with Prettier |
-| `npm run format:check` | Verify formatting in CI |
+| Command                | What it does                                        |
+| ---------------------- | --------------------------------------------------- |
+| `npm run dev`          | Start Next.js dev server on port 3000               |
+| `npm run build`        | Production build (must pass before every push)      |
+| `npm run start`        | Serve the production build                          |
+| `npm run lint`         | ESLint (Next.js core web vitals + TypeScript rules) |
+| `npm run typecheck`    | TypeScript check without emitting files             |
+| `npm run format`       | Format the repo with Prettier                       |
+| `npm run format:check` | Verify formatting in CI                             |
 
 ---
 
@@ -143,15 +143,15 @@ To try the full flow without any keys: open `/onboarding`, finish the six steps,
 
 Copy `.env.example` to `apps/web/.env.local`. Never commit real values.
 
-| Variable | Scope | Required | Purpose |
-| --- | --- | --- | --- |
-| `NEXT_PUBLIC_APP_URL` | public | Recommended | Base URL for metadata and auth redirects (`http://localhost:3000`) |
-| `NEXT_PUBLIC_SUPABASE_URL` | public | For auth | Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | public | For auth | Supabase anon (public) key |
-| `SUPABASE_SERVICE_ROLE_KEY` | server only | No | Reserved for scripts. Never imported by browser code |
-| `GEMINI_API_KEY` | server only | For AI | Gemini key used by `/api/ai/*`, `/api/roadmap`, `/api/game/generate` |
-| `GEMINI_MODEL` | server only | No | Default `gemini-3.8-flash`; override if Google renames the model |
-| `GEMINI_GROUNDING` | server only | No | `true` enables Google Search grounding for citations (may use quota) |
+| Variable                        | Scope       | Required    | Purpose                                                              |
+| ------------------------------- | ----------- | ----------- | -------------------------------------------------------------------- |
+| `NEXT_PUBLIC_APP_URL`           | public      | Recommended | Base URL for metadata and auth redirects (`http://localhost:3000`)   |
+| `NEXT_PUBLIC_SUPABASE_URL`      | public      | For auth    | Supabase project URL                                                 |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | public      | For auth    | Supabase anon (public) key                                           |
+| `SUPABASE_SERVICE_ROLE_KEY`     | server only | No          | Reserved for scripts. Never imported by browser code                 |
+| `GEMINI_API_KEY`                | server only | For AI      | Gemini key used by `/api/ai/*`, `/api/roadmap`, `/api/game/generate` |
+| `GEMINI_MODEL`                  | server only | No          | Default `gemini-3.8-flash`; override if Google renames the model     |
+| `GEMINI_GROUNDING`              | server only | No          | `true` enables Google Search grounding for citations (may use quota) |
 
 ### Supabase setup (optional)
 
@@ -176,10 +176,10 @@ Without these values the auth screens show a clear "Supabase is not configured" 
 
 **Built-in worlds** (validated by `packages/game-schema`):
 
-| World | Missions | Skills proven |
-| --- | --- | --- |
-| JavaScript Foundry | Light the Beacon, Open the Logic Gate, Charge the Shard Vault | `js-basics`, `js-functions`, `js-arrays` |
-| DSA Citadel | The Two Sum Gate, The Palindrome Bridge, The Binary Search Vault | `dsa-arrays-hashing`, `dsa-strings`, `dsa-binary-search` |
+| World              | Missions                                                         | Skills proven                                            |
+| ------------------ | ---------------------------------------------------------------- | -------------------------------------------------------- |
+| JavaScript Foundry | Light the Beacon, Open the Logic Gate, Charge the Shard Vault    | `js-basics`, `js-functions`, `js-arrays`                 |
+| DSA Citadel        | The Two Sum Gate, The Palindrome Bridge, The Binary Search Vault | `dsa-arrays-hashing`, `dsa-strings`, `dsa-binary-search` |
 
 **Game controls (desktop):** `WASD` move · mouse look (click the world to capture the mouse) ·
 `Shift` sprint · `Space` jump · `E` talk / use mission beacon · `Esc` pause.
@@ -202,14 +202,14 @@ from a prompt. It requires `GEMINI_API_KEY`.
 
 ## Troubleshooting
 
-| Problem | Fix |
-| --- | --- |
-| "Supabase is not configured" notice | Add the two `NEXT_PUBLIC_SUPABASE_*` values to `apps/web/.env.local` and restart |
-| AI routes return `AI_NOT_CONFIGURED` | Add `GEMINI_API_KEY` to `apps/web/.env.local` and restart |
-| Gemini returns a model error | Set `GEMINI_MODEL` to a model your key can use (see Google AI Studio) |
-| 3D world shows the mission list instead | You are on a narrow or touch-only screen; open `/world` on a desktop with a keyboard and mouse |
-| Monaco editor stays on "Loading code editor..." | The editor loads from a CDN; check your network connection |
-| Port 3000 is busy | Run `npm run dev -- --port 3001` from `apps/web` and update `NEXT_PUBLIC_APP_URL` |
+| Problem                                         | Fix                                                                                            |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| "Supabase is not configured" notice             | Add the two `NEXT_PUBLIC_SUPABASE_*` values to `apps/web/.env.local` and restart               |
+| AI routes return `AI_NOT_CONFIGURED`            | Add `GEMINI_API_KEY` to `apps/web/.env.local` and restart                                      |
+| Gemini returns a model error                    | Set `GEMINI_MODEL` to a model your key can use (see Google AI Studio)                          |
+| 3D world shows the mission list instead         | You are on a narrow or touch-only screen; open `/world` on a desktop with a keyboard and mouse |
+| Monaco editor stays on "Loading code editor..." | The editor loads from a CDN; check your network connection                                     |
+| Port 3000 is busy                               | Run `npm run dev -- --port 3001` from `apps/web` and update `NEXT_PUBLIC_APP_URL`              |
 
 ---
 

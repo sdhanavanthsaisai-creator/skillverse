@@ -171,11 +171,26 @@ function canEnterGate(strength, hasKey) {
 }`,
         entryPoint: 'canEnterGate',
         tests: [
-          { id: 't1', description: 'Strong player without a key', input: [12, false], expected: true },
+          {
+            id: 't1',
+            description: 'Strong player without a key',
+            input: [12, false],
+            expected: true,
+          },
           { id: 't2', description: 'Weak player with a key', input: [5, true], expected: true },
-          { id: 't3', description: 'Weak player without a key', input: [4, false], expected: false },
+          {
+            id: 't3',
+            description: 'Weak player without a key',
+            input: [4, false],
+            expected: false,
+          },
           { id: 't4', description: 'Exactly ten is enough', input: [10, false], expected: true },
-          { id: 't5', description: 'Nine with a key still enters', input: [9, true], expected: true },
+          {
+            id: 't5',
+            description: 'Nine with a key still enters',
+            input: [9, true],
+            expected: true,
+          },
         ],
       },
     },
@@ -224,7 +239,12 @@ function sumShards(shards) {
         tests: [
           { id: 't1', description: 'Three positive shards', input: [[1, 2, 3]], expected: 6 },
           { id: 't2', description: 'Empty vault', input: [[]], expected: 0 },
-          { id: 't3', description: 'Negative shards drain energy', input: [[10, -2, 4]], expected: 12 },
+          {
+            id: 't3',
+            description: 'Negative shards drain energy',
+            input: [[10, -2, 4]],
+            expected: 12,
+          },
           { id: 't4', description: 'Single shard', input: [[5]], expected: 5 },
         ],
       },

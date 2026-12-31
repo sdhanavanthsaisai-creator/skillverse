@@ -16,11 +16,7 @@ export function MissionMarkers({ world }: { world: WorldSpec }) {
   return (
     <group>
       {world.missions.map((mission) => (
-        <MissionMarker
-          key={mission.id}
-          mission={mission}
-          accent={world.theme.accent}
-        />
+        <MissionMarker key={mission.id} mission={mission} accent={world.theme.accent} />
       ))}
     </group>
   );
@@ -95,9 +91,15 @@ function MissionMarker({ mission, accent }: { mission: MissionSpec; accent: stri
         decay={2}
       />
 
-      <Html position={[0, 3.3, 0]} center distanceFactor={17} zIndexRange={[15, 0]} style={{ pointerEvents: 'none' }}>
+      <Html
+        position={[0, 3.3, 0]}
+        center
+        distanceFactor={17}
+        zIndexRange={[15, 0]}
+        style={{ pointerEvents: 'none' }}
+      >
         <div
-          className={`whitespace-nowrap rounded-xl border px-3 py-1.5 text-center shadow-card ${
+          className={`shadow-card whitespace-nowrap rounded-xl border px-3 py-1.5 text-center ${
             completed
               ? 'border-success/40 bg-bg/90'
               : focused
@@ -105,8 +107,8 @@ function MissionMarker({ mission, accent }: { mission: MissionSpec; accent: stri
                 : 'border-line bg-bg/85'
           }`}
         >
-          <p className="text-[12px] font-bold leading-tight text-ink">{mission.title}</p>
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted">
+          <p className="text-ink text-[12px] font-bold leading-tight">{mission.title}</p>
+          <p className="text-muted text-[10px] font-semibold uppercase tracking-wider">
             {completed ? 'Completed' : `+${mission.xpReward} XP`}
           </p>
         </div>

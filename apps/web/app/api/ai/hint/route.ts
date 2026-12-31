@@ -57,7 +57,8 @@ ${code || '(empty editor)'}
     });
 
     const hint = result.text.trim();
-    if (!hint) return apiError(502, 'AI_EMPTY_RESPONSE', 'The AI returned an empty hint. Try again.');
+    if (!hint)
+      return apiError(502, 'AI_EMPTY_RESPONSE', 'The AI returned an empty hint. Try again.');
     return Response.json({ hint });
   } catch (error) {
     if (error instanceof GeminiError) return geminiErrorResponse(error);

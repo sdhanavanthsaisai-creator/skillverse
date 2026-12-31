@@ -1,13 +1,6 @@
 'use client';
 
-import {
-  AlertTriangle,
-  CheckCircle2,
-  Circle,
-  Clock,
-  Terminal,
-  XCircle,
-} from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Circle, Clock, Terminal, XCircle } from 'lucide-react';
 import type { MissionSpec } from '@skillverse/game-schema';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardLabel, CardTitle } from '@/components/ui/card';
@@ -58,13 +51,13 @@ export function ConsolePanel({
           </div>
           <Badge tone={status.tone}>{status.label}</Badge>
         </div>
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
+        <div className="text-muted mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
           <span>{mission.challenge.tests.length} tests</span>
-          <span className="font-semibold text-secondary">+{mission.xpReward} XP</span>
+          <span className="text-secondary font-semibold">+{mission.xpReward} XP</span>
           <span>{mission.challenge.language}</span>
         </div>
         {runtimeNote ? (
-          <p className="mt-3 rounded-xl border border-warning/35 bg-warning/[0.07] px-3 py-2.5 text-xs leading-relaxed text-warning">
+          <p className="border-warning/35 bg-warning/[0.07] text-warning mt-3 rounded-xl border px-3 py-2.5 text-xs leading-relaxed">
             {runtimeNote}
           </p>
         ) : null}
@@ -77,7 +70,7 @@ export function ConsolePanel({
             <CardTitle className="mt-1">Checks</CardTitle>
           </div>
           {run ? (
-            <span className="inline-flex items-center gap-1 text-[11px] text-muted">
+            <span className="text-muted inline-flex items-center gap-1 text-[11px]">
               <Clock className="h-3 w-3" aria-hidden="true" />
               {run.durationMs} ms
             </span>
@@ -85,15 +78,15 @@ export function ConsolePanel({
         </div>
 
         {!run && !running ? (
-          <p className="mt-3 text-sm leading-relaxed text-muted">
-            Press <span className="font-semibold text-ink">Run</span> to test your code against the
-            sample cases, or <span className="font-semibold text-ink">Submit</span> to finish the
+          <p className="text-muted mt-3 text-sm leading-relaxed">
+            Press <span className="text-ink font-semibold">Run</span> to test your code against the
+            sample cases, or <span className="text-ink font-semibold">Submit</span> to finish the
             mission.
           </p>
         ) : null}
 
         {running ? (
-          <p className="mt-3 text-sm text-muted" role="status">
+          <p className="text-muted mt-3 text-sm" role="status">
             Executing your code in a sandboxed worker...
           </p>
         ) : null}
@@ -101,7 +94,7 @@ export function ConsolePanel({
         {run?.error ? (
           <div
             role="alert"
-            className="mt-3 flex items-start gap-2 rounded-xl border border-danger/40 bg-danger/10 px-3.5 py-3 text-xs leading-relaxed text-danger"
+            className="border-danger/40 bg-danger/10 text-danger mt-3 flex items-start gap-2 rounded-xl border px-3.5 py-3 text-xs leading-relaxed"
           >
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="whitespace-pre-wrap font-mono">{run.error}</span>
@@ -125,26 +118,32 @@ export function ConsolePanel({
                 >
                   <div className="flex items-start gap-2">
                     {result.passed ? (
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden="true" />
+                      <CheckCircle2
+                        className="text-success mt-0.5 h-4 w-4 shrink-0"
+                        aria-hidden="true"
+                      />
                     ) : (
-                      <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-danger" aria-hidden="true" />
+                      <XCircle className="text-danger mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                     )}
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs font-semibold text-ink">
+                      <p className="text-ink text-xs font-semibold">
                         Test {index + 1}
                         {spec?.description ? ` · ${spec.description}` : ''}
                       </p>
                       {hidden ? (
-                        <p className="mt-1 text-[11px] text-muted">Hidden test case</p>
+                        <p className="text-muted mt-1 text-[11px]">Hidden test case</p>
                       ) : (
                         <>
-                          <p className="mt-1 break-all font-mono text-[11px] text-muted">
-                            {formatValue(result.expected !== undefined ? spec?.input ?? [] : spec?.input)}{' '}
+                          <p className="text-muted mt-1 break-all font-mono text-[11px]">
+                            {formatValue(
+                              result.expected !== undefined ? (spec?.input ?? []) : spec?.input,
+                            )}{' '}
                             → {formatValue(result.expected)}
                           </p>
                           {failed ? (
-                            <p className="mt-1 break-all font-mono text-[11px] text-danger">
-                              Your result: {result.error ? result.error : formatValue(result.actual)}
+                            <p className="text-danger mt-1 break-all font-mono text-[11px]">
+                              Your result:{' '}
+                              {result.error ? result.error : formatValue(result.actual)}
                             </p>
                           ) : null}
                         </>
@@ -160,15 +159,15 @@ export function ConsolePanel({
 
       <Card className="p-5">
         <CardLabel className="flex items-center gap-1.5">
-          <Terminal className="h-3.5 w-3.5 text-primary-soft" aria-hidden="true" />
+          <Terminal className="text-primary-soft h-3.5 w-3.5" aria-hidden="true" />
           Console output
         </CardLabel>
         {run && run.logs.length > 0 ? (
-          <pre className="mt-2.5 max-h-48 overflow-auto whitespace-pre-wrap rounded-xl border border-line bg-bg/70 p-3 font-mono text-[11px] leading-relaxed text-ink/85">
+          <pre className="border-line bg-bg/70 text-ink/85 mt-2.5 max-h-48 overflow-auto whitespace-pre-wrap rounded-xl border p-3 font-mono text-[11px] leading-relaxed">
             {run.logs.join('\n')}
           </pre>
         ) : (
-          <p className="mt-2 flex items-center gap-2 text-xs text-muted">
+          <p className="text-muted mt-2 flex items-center gap-2 text-xs">
             <Circle className="h-2.5 w-2.5" aria-hidden="true" />
             console.log output from your code appears here.
           </p>

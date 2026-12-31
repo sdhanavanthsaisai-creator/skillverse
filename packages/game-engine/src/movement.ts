@@ -37,8 +37,19 @@ export interface StepOptions {
 
 export const DEFAULT_PLAYER_RADIUS = 0.45;
 
-export function createPlayerKinematics(spawn: readonly [number, number], groundY = 1): PlayerKinematics {
-  return { x: spawn[0], y: groundY, z: spawn[1], vy: 0, grounded: true, facing: Math.PI, moving: false };
+export function createPlayerKinematics(
+  spawn: readonly [number, number],
+  groundY = 1,
+): PlayerKinematics {
+  return {
+    x: spawn[0],
+    y: groundY,
+    z: spawn[1],
+    vy: 0,
+    grounded: true,
+    facing: Math.PI,
+    moving: false,
+  };
 }
 
 export function lerpAngle(from: number, to: number, t: number): number {

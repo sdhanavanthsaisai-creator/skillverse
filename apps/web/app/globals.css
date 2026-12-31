@@ -16,7 +16,7 @@
   }
 
   body {
-    @apply bg-bg font-sans text-ink antialiased;
+    @apply bg-bg text-ink font-sans antialiased;
     background-image:
       radial-gradient(1100px 520px at 12% -10%, rgba(112, 87, 255, 0.16), transparent 60%),
       radial-gradient(900px 480px at 96% 4%, rgba(0, 214, 201, 0.09), transparent 60%);
@@ -51,15 +51,15 @@
 
 @layer components {
   .panel {
-    @apply rounded-2xl border border-line/80 bg-surface/90 shadow-card;
+    @apply border-line/80 bg-surface/90 shadow-card rounded-2xl border;
   }
 
   .panel-hover {
-    @apply transition duration-200 hover:border-primary/50 hover:bg-surface-2/90;
+    @apply hover:border-primary/50 hover:bg-surface-2/90 transition duration-200;
   }
 
   .label-caps {
-    @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-muted;
+    @apply text-muted text-[11px] font-semibold uppercase tracking-[0.18em];
   }
 
   .text-gradient-brand {
@@ -70,7 +70,7 @@
   }
 
   .skeleton {
-    @apply animate-pulse rounded-lg bg-surface-2;
+    @apply bg-surface-2 animate-pulse rounded-lg;
   }
 }
 

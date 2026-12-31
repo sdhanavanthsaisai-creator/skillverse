@@ -26,12 +26,15 @@ export function WeeklyActivityChart({ data }: { data: WeeklyActivityPoint[] }) {
           <CardLabel>Weekly learning activity</CardLabel>
           <CardTitle className="mt-1">XP earned this week</CardTitle>
         </div>
-        <span className="rounded-full border border-line bg-surface-2 px-2.5 py-1 text-xs font-semibold text-ink">
+        <span className="border-line bg-surface-2 text-ink rounded-full border px-2.5 py-1 text-xs font-semibold">
           {total} XP
         </span>
       </div>
 
-      <div className="mt-4 h-[220px] w-full" aria-label="Area chart of XP earned over the last seven days">
+      <div
+        className="mt-4 h-[220px] w-full"
+        aria-label="Area chart of XP earned over the last seven days"
+      >
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -18 }}>
             <defs>
@@ -79,7 +82,7 @@ export function WeeklyActivityChart({ data }: { data: WeeklyActivityPoint[] }) {
         </ResponsiveContainer>
       </div>
       {total === 0 ? (
-        <p className="mt-1 text-xs text-muted">
+        <p className="text-muted mt-1 text-xs">
           Complete a mission to put your first bar on the chart.
         </p>
       ) : null}

@@ -29,7 +29,15 @@ export function SkyDecor({ fogColor }: { fogColor: string }) {
 
   return (
     <group>
-      <Stars radius={75} depth={30} count={500} factor={2.6} saturation={0} fade speed={reduceMotion ? 0 : 0.4} />
+      <Stars
+        radius={75}
+        depth={30}
+        count={500}
+        factor={2.6}
+        saturation={0}
+        fade
+        speed={reduceMotion ? 0 : 0.4}
+      />
       {CLOUDS.map((cloud, index) => (
         <CloudGroup key={index} cloud={cloud} color={cloudColor} animated={!reduceMotion} />
       ))}
@@ -37,7 +45,15 @@ export function SkyDecor({ fogColor }: { fogColor: string }) {
   );
 }
 
-function CloudGroup({ cloud, color, animated }: { cloud: Cloud; color: string; animated: boolean }) {
+function CloudGroup({
+  cloud,
+  color,
+  animated,
+}: {
+  cloud: Cloud;
+  color: string;
+  animated: boolean;
+}) {
   const groupRef = useRef<THREE.Group>(null);
   const originX = cloud.x;
 

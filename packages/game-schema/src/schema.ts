@@ -7,7 +7,8 @@ import { z } from 'zod';
  * only specs that pass this schema. AI output is data: it is never executed.
  */
 
-export type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
+export type JsonValue =
+  string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
 
 export const jsonValueSchema: z.ZodType<JsonValue> = z.lazy(() =>
   z.union([
@@ -109,7 +110,11 @@ export const structureSchema = z.object({
   id: idSchema,
   kind: structureKindSchema,
   position: positionSchema,
-  rotation: z.number().min(-Math.PI * 2).max(Math.PI * 2).optional(),
+  rotation: z
+    .number()
+    .min(-Math.PI * 2)
+    .max(Math.PI * 2)
+    .optional(),
   color: hexColorSchema.optional(),
 });
 
@@ -238,9 +243,7 @@ export type StructureKind = z.infer<typeof structureKindSchema>;
 export type WorldTheme = z.infer<typeof themeSchema>;
 export type WorldSpec = z.infer<typeof worldSchema>;
 
-export type ValidationResult<T> =
-  | { success: true; data: T }
-  | { success: false; error: string };
+export type ValidationResult<T> = { success: true; data: T } | { success: false; error: string };
 
 function formatIssues(issues: z.ZodIssue[]): string {
   return issues

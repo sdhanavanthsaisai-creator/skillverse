@@ -55,22 +55,20 @@ export function MissionBrief({
           ) : null}
         </div>
         <CardTitle className="mt-3 text-xl">{mission.title}</CardTitle>
-        <p className="mt-2 text-sm leading-relaxed text-muted">{mission.summary}</p>
+        <p className="text-muted mt-2 text-sm leading-relaxed">{mission.summary}</p>
 
-        <div className="mt-4 rounded-xl border border-secondary/30 bg-secondary/[0.06] p-3.5">
-          <p className="label-caps flex items-center gap-1.5 text-secondary">
+        <div className="border-secondary/30 bg-secondary/[0.06] mt-4 rounded-xl border p-3.5">
+          <p className="label-caps text-secondary flex items-center gap-1.5">
             <Target className="h-3.5 w-3.5" aria-hidden="true" />
             Learning objective
           </p>
-          <p className="mt-1.5 text-sm leading-relaxed text-ink/90">{mission.objective}</p>
-          <p className="mt-2 text-xs leading-relaxed text-muted">
-            {challenge.objective}
-          </p>
+          <p className="text-ink/90 mt-1.5 text-sm leading-relaxed">{mission.objective}</p>
+          <p className="text-muted mt-2 text-xs leading-relaxed">{challenge.objective}</p>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
+        <div className="text-muted mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
           <span>{formatMinutes(mission.estimatedMinutes)}</span>
-          <span className="font-semibold text-secondary">+{mission.xpReward} XP</span>
+          <span className="text-secondary font-semibold">+{mission.xpReward} XP</span>
           <span>{challenge.language}</span>
           <span>
             {challenge.tests.length} test{challenge.tests.length === 1 ? '' : 's'}
@@ -79,11 +77,16 @@ export function MissionBrief({
 
         {!completed ? (
           <div className="mt-4">
-            <div className="flex items-center justify-between text-[11px] text-muted">
+            <div className="text-muted flex items-center justify-between text-[11px]">
               <span>Mission progress</span>
               <span>Complete the tests to finish</span>
             </div>
-            <Progress className="mt-1.5 h-1.5" value={completed ? 100 : 0} tone="secondary" label="Mission progress" />
+            <Progress
+              className="mt-1.5 h-1.5"
+              value={completed ? 100 : 0}
+              tone="secondary"
+              label="Mission progress"
+            />
           </div>
         ) : null}
       </Card>
@@ -96,25 +99,30 @@ export function MissionBrief({
           aria-expanded={showDescription}
         >
           <span className="flex items-center gap-2">
-            <BookOpen className="h-4 w-4 text-primary-soft" aria-hidden="true" />
-            <span className="text-sm font-bold text-ink">Challenge brief</span>
+            <BookOpen className="text-primary-soft h-4 w-4" aria-hidden="true" />
+            <span className="text-ink text-sm font-bold">Challenge brief</span>
           </span>
-          <span className="text-[11px] font-medium text-muted">{showDescription ? 'Hide' : 'Show'}</span>
+          <span className="text-muted text-[11px] font-medium">
+            {showDescription ? 'Hide' : 'Show'}
+          </span>
         </button>
         {showDescription ? (
-          <p className="mt-2.5 text-sm leading-relaxed text-ink/85">{challenge.description}</p>
+          <p className="text-ink/85 mt-2.5 text-sm leading-relaxed">{challenge.description}</p>
         ) : null}
       </Card>
 
       <Card className="p-5">
         <p className="label-caps flex items-center gap-1.5">
-          <ListChecks className="h-3.5 w-3.5 text-primary-soft" aria-hidden="true" />
+          <ListChecks className="text-primary-soft h-3.5 w-3.5" aria-hidden="true" />
           Instructions
         </p>
         <ol className="mt-2.5 space-y-2">
           {challenge.instructions.map((instruction, index) => (
-            <li key={instruction} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink/85">
-              <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border border-primary/35 bg-primary/10 text-[10px] font-bold text-primary-soft">
+            <li
+              key={instruction}
+              className="text-ink/85 flex items-start gap-2.5 text-sm leading-relaxed"
+            >
+              <span className="border-primary/35 bg-primary/10 text-primary-soft mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border text-[10px] font-bold">
                 {index + 1}
               </span>
               {instruction}
@@ -126,10 +134,10 @@ export function MissionBrief({
       <Card className="p-5">
         <div className="flex items-center justify-between gap-2">
           <p className="label-caps flex items-center gap-1.5">
-            <Lightbulb className="h-3.5 w-3.5 text-warning" aria-hidden="true" />
+            <Lightbulb className="text-warning h-3.5 w-3.5" aria-hidden="true" />
             Hints
           </p>
-          <span className="text-[11px] text-muted">
+          <span className="text-muted text-[11px]">
             {revealedHints}/{challenge.hints.length} revealed
           </span>
         </div>
@@ -138,9 +146,9 @@ export function MissionBrief({
           {challenge.hints.slice(0, revealedHints).map((hint, index) => (
             <li
               key={hint}
-              className="rounded-xl border border-warning/25 bg-warning/[0.06] px-3.5 py-2.5 text-xs leading-relaxed text-ink/90"
+              className="border-warning/25 bg-warning/[0.06] text-ink/90 rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed"
             >
-              <span className="mr-1.5 font-bold text-warning">Hint {index + 1}:</span>
+              <span className="text-warning mr-1.5 font-bold">Hint {index + 1}:</span>
               {hint}
             </li>
           ))}
@@ -150,22 +158,22 @@ export function MissionBrief({
           <button
             type="button"
             onClick={onRevealHint}
-            className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-warning transition hover:underline"
+            className="text-warning mt-3 inline-flex items-center gap-1.5 text-xs font-semibold transition hover:underline"
           >
             <Lightbulb className="h-3.5 w-3.5" aria-hidden="true" />
             Reveal hint {revealedHints + 1}
           </button>
         ) : (
-          <p className="mt-3 text-xs text-muted">All mission hints are open.</p>
+          <p className="text-muted mt-3 text-xs">All mission hints are open.</p>
         )}
       </Card>
 
       <Card className="p-5">
         <p className="label-caps flex items-center gap-1.5">
-          <Sparkles className="h-3.5 w-3.5 text-secondary" aria-hidden="true" />
+          <Sparkles className="text-secondary h-3.5 w-3.5" aria-hidden="true" />
           AI tutor hints
         </p>
-        <p className="mt-1.5 text-xs leading-relaxed text-muted">
+        <p className="text-muted mt-1.5 text-xs leading-relaxed">
           Use the AI Hint button above the editor. The tutor reads your current code and gives one
           short hint without the full answer.
         </p>
@@ -175,9 +183,9 @@ export function MissionBrief({
             {aiHints.map((hint, index) => (
               <li
                 key={`${index}-${hint}`}
-                className="rounded-xl border border-secondary/25 bg-secondary/[0.06] px-3.5 py-2.5 text-xs leading-relaxed text-ink/90"
+                className="border-secondary/25 bg-secondary/[0.06] text-ink/90 rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed"
               >
-                <span className="mr-1.5 font-bold text-secondary">AI hint {index + 1}:</span>
+                <span className="text-secondary mr-1.5 font-bold">AI hint {index + 1}:</span>
                 {hint}
               </li>
             ))}
@@ -185,8 +193,8 @@ export function MissionBrief({
         ) : null}
 
         {hintLoading ? (
-          <p className="mt-3 flex items-center gap-2 text-xs text-muted" role="status">
-            <Sparkles className="h-3.5 w-3.5 animate-pulse text-secondary" aria-hidden="true" />
+          <p className="text-muted mt-3 flex items-center gap-2 text-xs" role="status">
+            <Sparkles className="text-secondary h-3.5 w-3.5 animate-pulse" aria-hidden="true" />
             Tutor is reading your code...
           </p>
         ) : null}
@@ -194,7 +202,7 @@ export function MissionBrief({
         {hintError ? (
           <p
             role="alert"
-            className="mt-3 flex items-start gap-2 rounded-xl border border-danger/35 bg-danger/10 px-3 py-2.5 text-xs leading-relaxed text-danger"
+            className="border-danger/35 bg-danger/10 text-danger mt-3 flex items-start gap-2 rounded-xl border px-3 py-2.5 text-xs leading-relaxed"
           >
             <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             {hintError}

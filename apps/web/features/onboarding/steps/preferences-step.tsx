@@ -44,8 +44,10 @@ export function PreferencesStep({ draft, update }: StepProps) {
   return (
     <div className="space-y-7">
       <div>
-        <p className="text-sm font-medium text-ink">Learning pace</p>
-        <p className="mt-1 text-xs text-muted">How fast do you want to move through your roadmap?</p>
+        <p className="text-ink text-sm font-medium">Learning pace</p>
+        <p className="text-muted mt-1 text-xs">
+          How fast do you want to move through your roadmap?
+        </p>
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
           {PACES.map((pace) => (
             <OptionCard
@@ -54,16 +56,16 @@ export function PreferencesStep({ draft, update }: StepProps) {
               onClick={() => update({ pace: pace.value })}
               className="pr-10"
             >
-              <span className="block text-sm font-bold text-ink">{pace.label}</span>
-              <span className="mt-0.5 block text-xs text-muted">{pace.hint}</span>
+              <span className="text-ink block text-sm font-bold">{pace.label}</span>
+              <span className="text-muted mt-0.5 block text-xs">{pace.hint}</span>
             </OptionCard>
           ))}
         </div>
       </div>
 
       <div>
-        <p className="text-sm font-medium text-ink">How do you like to learn?</p>
-        <p className="mt-1 text-xs text-muted">Pick one or more styles.</p>
+        <p className="text-ink text-sm font-medium">How do you like to learn?</p>
+        <p className="text-muted mt-1 text-xs">Pick one or more styles.</p>
         <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {STYLES.map((style) => {
             const Icon = style.icon;
@@ -79,8 +81,8 @@ export function PreferencesStep({ draft, update }: StepProps) {
                   className={cn('h-4 w-4', selected ? 'text-secondary' : 'text-muted')}
                   aria-hidden="true"
                 />
-                <span className="mt-2 block text-sm font-bold text-ink">{style.label}</span>
-                <span className="mt-0.5 block text-xs text-muted">{style.hint}</span>
+                <span className="text-ink mt-2 block text-sm font-bold">{style.label}</span>
+                <span className="text-muted mt-0.5 block text-xs">{style.hint}</span>
               </OptionCard>
             );
           })}
@@ -90,10 +92,10 @@ export function PreferencesStep({ draft, update }: StepProps) {
       <div>
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="text-sm font-medium text-ink">Daily learning time</p>
-            <p className="mt-1 text-xs text-muted">Minutes per day you can realistically commit.</p>
+            <p className="text-ink text-sm font-medium">Daily learning time</p>
+            <p className="text-muted mt-1 text-xs">Minutes per day you can realistically commit.</p>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-secondary/40 bg-secondary/10 px-3 py-1.5 text-xs font-semibold text-secondary">
+          <span className="border-secondary/40 bg-secondary/10 text-secondary inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold">
             <Timer className="h-3.5 w-3.5" aria-hidden="true" />
             {formatMinutes(draft.dailyMinutes)} / day
           </span>
@@ -109,9 +111,9 @@ export function PreferencesStep({ draft, update }: StepProps) {
           step={15}
           value={draft.dailyMinutes}
           onChange={(event) => setMinutes(Number(event.target.value))}
-          className="mt-4 h-2 w-full cursor-pointer accent-primary"
+          className="accent-primary mt-4 h-2 w-full cursor-pointer"
         />
-        <div className="mt-2 flex justify-between text-[11px] font-medium text-muted">
+        <div className="text-muted mt-2 flex justify-between text-[11px] font-medium">
           <span>15 min</span>
           <span>1h 30m</span>
           <span>3h</span>
@@ -119,11 +121,11 @@ export function PreferencesStep({ draft, update }: StepProps) {
       </div>
 
       <div>
-        <p className="flex items-center gap-2 text-sm font-medium text-ink">
-          <Gamepad2 className="h-4 w-4 text-primary-soft" aria-hidden="true" />
+        <p className="text-ink flex items-center gap-2 text-sm font-medium">
+          <Gamepad2 className="text-primary-soft h-4 w-4" aria-hidden="true" />
           Gaming experience
         </p>
-        <p className="mt-1 text-xs text-muted">This tunes mission hints and 3D controls help.</p>
+        <p className="text-muted mt-1 text-xs">This tunes mission hints and 3D controls help.</p>
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
           {GAMING_LEVELS.map((level) => (
             <OptionCard
@@ -132,8 +134,8 @@ export function PreferencesStep({ draft, update }: StepProps) {
               onClick={() => update({ gamingExperience: level.value })}
               className="pr-10"
             >
-              <span className="block text-sm font-bold text-ink">{level.label}</span>
-              <span className="mt-0.5 block text-xs text-muted">{level.hint}</span>
+              <span className="text-ink block text-sm font-bold">{level.label}</span>
+              <span className="text-muted mt-0.5 block text-xs">{level.hint}</span>
             </OptionCard>
           ))}
         </div>

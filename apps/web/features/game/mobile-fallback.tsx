@@ -38,24 +38,23 @@ export function MobileWorldFallback({ world }: { world: WorldSpec }) {
 
       <Card className="border-secondary/30 bg-secondary/[0.05]">
         <div className="flex items-start gap-3">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-secondary/35 bg-secondary/10 text-secondary">
+          <span className="border-secondary/35 bg-secondary/10 text-secondary grid h-11 w-11 shrink-0 place-items-center rounded-xl border">
             <Gamepad2 className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
             <CardTitle>Open the 3D world on a laptop or desktop</CardTitle>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted">
+            <p className="text-muted mt-1.5 text-sm leading-relaxed">
               The voxel world uses WASD movement and mouse camera controls, so it needs a keyboard
-              and mouse. On this device you can still read the mission briefs and solve every
-              coding challenge.
+              and mouse. On this device you can still read the mission briefs and solve every coding
+              challenge.
             </p>
-            <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
+            <p className="text-muted mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
               <span className="inline-flex items-center gap-1.5">
                 <Keyboard className="h-3.5 w-3.5" aria-hidden="true" />
                 WASD + mouse
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                E to interact
+                <Play className="h-3.5 w-3.5" aria-hidden="true" />E to interact
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Clock className="h-3.5 w-3.5" aria-hidden="true" />
@@ -86,17 +85,17 @@ export function MobileWorldFallback({ world }: { world: WorldSpec }) {
                         <Badge tone="primary">Open</Badge>
                       )}
                     </div>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted">{mission.summary}</p>
+                    <p className="text-muted mt-1.5 text-sm leading-relaxed">{mission.summary}</p>
                   </div>
                   <ButtonLink href={`/missions/${mission.id}?world=${world.id}`} size="sm">
                     <Play className="h-3.5 w-3.5" aria-hidden="true" />
                     {done ? 'Review' : 'Start mission'}
                   </ButtonLink>
                 </div>
-                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
+                <div className="text-muted mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
                   <span className="capitalize">{mission.difficulty}</span>
                   <span>{formatMinutes(mission.estimatedMinutes)}</span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-secondary">
+                  <span className="text-secondary inline-flex items-center gap-1 font-semibold">
                     <Trophy className="h-3 w-3" aria-hidden="true" />+{mission.xpReward} XP
                   </span>
                   <span>{mission.challenge.language}</span>

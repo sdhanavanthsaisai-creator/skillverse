@@ -2,14 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
-import {
-  Check,
-  Home,
-  ListChecks,
-  MousePointer2,
-  Play,
-  RotateCcw,
-} from 'lucide-react';
+import { Check, Home, ListChecks, MousePointer2, Play, RotateCcw } from 'lucide-react';
 import type { WorldSpec } from '@skillverse/game-schema';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { listWorlds } from '@/lib/worlds';
@@ -48,7 +41,7 @@ export function PauseMenu({ world }: { world: WorldSpec }) {
     <AnimatePresence>
       {open ? (
         <motion.div
-          className="absolute inset-0 z-40 grid place-items-center overflow-y-auto bg-bg/75 p-4 backdrop-blur-sm"
+          className="bg-bg/75 absolute inset-0 z-40 grid place-items-center overflow-y-auto p-4 backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -66,9 +59,9 @@ export function PauseMenu({ world }: { world: WorldSpec }) {
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="label-caps text-secondary">Paused</p>
-                <h2 className="mt-0.5 text-xl font-bold tracking-tight text-ink">{world.title}</h2>
+                <h2 className="text-ink mt-0.5 text-xl font-bold tracking-tight">{world.title}</h2>
               </div>
-              <span className="rounded-full border border-line bg-surface-2 px-2.5 py-1 text-[11px] font-medium text-muted">
+              <span className="border-line bg-surface-2 text-muted rounded-full border px-2.5 py-1 text-[11px] font-medium">
                 Esc to resume
               </span>
             </div>
@@ -98,8 +91,11 @@ export function PauseMenu({ world }: { world: WorldSpec }) {
               </ButtonLink>
             </div>
 
-            <p className="mt-3 flex items-start gap-2 rounded-xl border border-line bg-surface-2/50 px-3 py-2.5 text-xs leading-relaxed text-muted">
-              <MousePointer2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-secondary" aria-hidden="true" />
+            <p className="border-line bg-surface-2/50 text-muted mt-3 flex items-start gap-2 rounded-xl border px-3 py-2.5 text-xs leading-relaxed">
+              <MousePointer2
+                className="text-secondary mt-0.5 h-3.5 w-3.5 shrink-0"
+                aria-hidden="true"
+              />
               After you resume, click the world once to capture the mouse and look around.
             </p>
 
@@ -121,16 +117,21 @@ export function PauseMenu({ world }: { world: WorldSpec }) {
                         }`}
                       >
                         <span className="min-w-0">
-                          <span className="block truncate text-sm font-semibold text-ink">
+                          <span className="text-ink block truncate text-sm font-semibold">
                             {item.title}
                             {item.source === 'ai' ? ' · AI' : ''}
                           </span>
-                          <span className="block truncate text-xs text-muted">{item.subtitle}</span>
+                          <span className="text-muted block truncate text-xs">{item.subtitle}</span>
                         </span>
                         {active ? (
-                          <Check className="h-4 w-4 shrink-0 text-primary-soft" aria-hidden="true" />
+                          <Check
+                            className="text-primary-soft h-4 w-4 shrink-0"
+                            aria-hidden="true"
+                          />
                         ) : (
-                          <span className="shrink-0 text-[11px] font-semibold text-muted">Enter</span>
+                          <span className="text-muted shrink-0 text-[11px] font-semibold">
+                            Enter
+                          </span>
                         )}
                       </button>
                     </li>
@@ -144,7 +145,7 @@ export function PauseMenu({ world }: { world: WorldSpec }) {
               <dl className="mt-2 grid gap-x-4 gap-y-1.5 sm:grid-cols-2">
                 {CONTROLS.map(([keys, action]) => (
                   <div key={keys} className="flex items-start gap-2 text-xs">
-                    <dt className="shrink-0 rounded border border-line bg-bg/70 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-ink">
+                    <dt className="border-line bg-bg/70 text-ink shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold">
                       {keys}
                     </dt>
                     <dd className="text-muted">{action}</dd>

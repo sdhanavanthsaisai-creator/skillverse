@@ -27,17 +27,17 @@ Every non-2xx response uses this shape:
 }
 ```
 
-| Status | Code | Meaning |
-| --- | --- | --- |
-| 400 | `INVALID_JSON` | Body is not valid JSON |
-| 400 | `INVALID_REQUEST` | Zod validation failed; message names the field |
-| 400 | `UNKNOWN_CAREER_GOAL` | `careerGoalId` is not in the catalog |
-| 429 | `AI_RATE_LIMITED` | Gemini free-tier or project rate limit reached |
-| 502 | `AI_UNREACHABLE` | Server could not reach the Gemini API |
-| 502 | `AI_EMPTY_RESPONSE` | Gemini returned no usable text |
-| 502 | `AI_REQUEST_FAILED` | Gemini returned an error or unreadable response |
-| 502 | `INVALID_WORLD` | AI world failed JSON or schema validation |
-| 503 | `AI_NOT_CONFIGURED` | `GEMINI_API_KEY` is missing on the server |
+| Status | Code                  | Meaning                                         |
+| ------ | --------------------- | ----------------------------------------------- |
+| 400    | `INVALID_JSON`        | Body is not valid JSON                          |
+| 400    | `INVALID_REQUEST`     | Zod validation failed; message names the field  |
+| 400    | `UNKNOWN_CAREER_GOAL` | `careerGoalId` is not in the catalog            |
+| 429    | `AI_RATE_LIMITED`     | Gemini free-tier or project rate limit reached  |
+| 502    | `AI_UNREACHABLE`      | Server could not reach the Gemini API           |
+| 502    | `AI_EMPTY_RESPONSE`   | Gemini returned no usable text                  |
+| 502    | `AI_REQUEST_FAILED`   | Gemini returned an error or unreadable response |
+| 502    | `INVALID_WORLD`       | AI world failed JSON or schema validation       |
+| 503    | `AI_NOT_CONFIGURED`   | `GEMINI_API_KEY` is missing on the server       |
 
 ---
 
@@ -65,27 +65,25 @@ Career mentor chat. Returns a single SSE response.
 
 ```json
 {
-  "messages": [
-    { "role": "user", "content": "What should I learn first for an AI role?" }
-  ],
+  "messages": [{ "role": "user", "content": "What should I learn first for an AI role?" }],
   "profile": { "fullName": "Asha", "careerGoalId": "ai-engineer", "...": "StudentProfile | null" }
 }
 ```
 
-| Field | Type | Rules |
-| --- | --- | --- |
+| Field      | Type                                                 | Rules                                                              |
+| ---------- | ---------------------------------------------------- | ------------------------------------------------------------------ |
 | `messages` | `{ role: 'user' \| 'assistant', content: string }[]` | 1 to 24 items; each 1 to 4000 chars; server uses the last 12 turns |
-| `profile` | `StudentProfile \| null` | Optional. Summarized server-side as data for the prompt |
+| `profile`  | `StudentProfile \| null`                             | Optional. Summarized server-side as data for the prompt            |
 
 **Response:** `200`, `Content-Type: text/event-stream; charset=utf-8`
 
 Each event uses standard SSE framing (`event:` line, `data:` line, blank line):
 
-| Event | Data | When |
-| --- | --- | --- |
+| Event   | Data                 | When                                       |
+| ------- | -------------------- | ------------------------------------------ |
 | `delta` | `{ "text": string }` | Visible answer chunks (24 characters each) |
-| `meta` | `ChatMeta` | After the last delta |
-| `done` | `{}` | Stream complete |
+| `meta`  | `ChatMeta`           | After the last delta                       |
+| `done`  | `{}`                 | Stream complete                            |
 
 ```text
 event: delta
@@ -105,15 +103,15 @@ data: {}
 
 ```ts
 interface ChatMeta {
-  citations: { title: string; uri: string }[];   // Google Search grounding sources (may be empty)
+  citations: { title: string; uri: string }[]; // Google Search grounding sources (may be empty)
   skills: { skillId: string; name: string; reason: string; priority: 'high' | 'medium' | 'low' }[]; // 0-4, catalog skills only
   careerAnalysis: {
-    readiness: number;      // 0-100
+    readiness: number; // 0-100
     summary: string;
     strengths: string[];
     gaps: string[];
     nextSteps: string[];
-  } | null;                 // only for career/gap/readiness questions
+  } | null; // only for career/gap/readiness questions
 }
 ```
 
@@ -151,15 +149,15 @@ Progressive hint for a code mission. Requires Gemini.
 }
 ```
 
-| Field | Rules |
-| --- | --- |
-| `missionId` | 1 to 80 chars |
-| `code` | Up to 6000 chars (empty allowed) |
-| `hintIndex` | Integer 0 to 10; higher values ask for a more specific hint |
-| `challenge.title` | Up to 140 chars |
-| `challenge.objective` | Up to 500 chars |
-| `challenge.description` | Up to 2500 chars |
-| `challenge.language` | Up to 24 chars |
+| Field                   | Rules                                                       |
+| ----------------------- | ----------------------------------------------------------- |
+| `missionId`             | 1 to 80 chars                                               |
+| `code`                  | Up to 6000 chars (empty allowed)                            |
+| `hintIndex`             | Integer 0 to 10; higher values ask for a more specific hint |
+| `challenge.title`       | Up to 140 chars                                             |
+| `challenge.objective`   | Up to 500 chars                                             |
+| `challenge.description` | Up to 2500 chars                                            |
+| `challenge.language`    | Up to 24 chars                                              |
 
 **Response `200`** (`AiHintResponse`)
 
@@ -202,16 +200,16 @@ Builds a personalised roadmap for a career goal. Works without Gemini.
 }
 ```
 
-| Field | Rules |
-| --- | --- |
-| `profile.careerGoalId` | Required; must exist in `CAREERS` |
-| `profile.skills[].level` | `beginner` \| `intermediate` \| `advanced` |
-| `profile.academicYear` | `1` \| `2` \| `3` \| `4` \| `graduate` |
-| `profile.salaryAmbitionLpa` | 1 to 200 |
-| `profile.preferences.pace` | `relaxed` \| `steady` \| `intense` |
-| `profile.preferences.dailyMinutes` | 5 to 600 |
-| `profile.preferences.gamingExperience` | `new` \| `some` \| `experienced` |
-| `completedMissionIds` | Optional, up to 60 ids |
+| Field                                  | Rules                                      |
+| -------------------------------------- | ------------------------------------------ |
+| `profile.careerGoalId`                 | Required; must exist in `CAREERS`          |
+| `profile.skills[].level`               | `beginner` \| `intermediate` \| `advanced` |
+| `profile.academicYear`                 | `1` \| `2` \| `3` \| `4` \| `graduate`     |
+| `profile.salaryAmbitionLpa`            | 1 to 200                                   |
+| `profile.preferences.pace`             | `relaxed` \| `steady` \| `intense`         |
+| `profile.preferences.dailyMinutes`     | 5 to 600                                   |
+| `profile.preferences.gamingExperience` | `new` \| `some` \| `experienced`           |
+| `completedMissionIds`                  | Optional, up to 60 ids                     |
 
 **Response `200`** (`RoadmapResponse`)
 
@@ -241,11 +239,11 @@ Builds a personalised roadmap for a career goal. Works without Gemini.
 
 **Modes**
 
-| Condition | `source` | Behavior |
-| --- | --- | --- |
-| Gemini configured and returns valid JSON | `ai` | Model orders every skill in the career closure and writes a `why` for each |
-| Gemini not configured | `catalog` | Deterministic starter curriculum; `note` says AI is not enabled |
-| Gemini fails or returns invalid JSON | `catalog` | Same fallback with a note saying the AI planner was unavailable |
+| Condition                                | `source`  | Behavior                                                                   |
+| ---------------------------------------- | --------- | -------------------------------------------------------------------------- |
+| Gemini configured and returns valid JSON | `ai`      | Model orders every skill in the career closure and writes a `why` for each |
+| Gemini not configured                    | `catalog` | Deterministic starter curriculum; `note` says AI is not enabled            |
+| Gemini fails or returns invalid JSON     | `catalog` | Same fallback with a note saying the AI planner was unavailable            |
 
 In all modes, the skill set is the career closure (required skills plus their prerequisites). The
 server ignores unknown ids and appends any skills the model missed using catalog order.
@@ -267,7 +265,14 @@ Generates a playable world spec from a short prompt. Requires Gemini.
 **Response `200`** (`GenerateWorldResponse`)
 
 ```json
-{ "world": { "id": "ai-crystal-observatory-a1b2", "title": "...", "missions": [], "...": "WorldSpec" } }
+{
+  "world": {
+    "id": "ai-crystal-observatory-a1b2",
+    "title": "...",
+    "missions": [],
+    "...": "WorldSpec"
+  }
+}
 ```
 
 **Server behavior**
@@ -295,20 +300,20 @@ configured, redirects to `/login` with an explanation.
 
 Defined in `packages/game-schema/src/world-schema.ts` with Zod. Key rules:
 
-| Part | Rules |
-| --- | --- |
-| World ids | `^[a-z0-9-]+$`, max 60 chars; built-ins are `js-foundry` and `dsa-citadel` |
-| Title / subtitle | 2-50 chars / 2-90 chars |
-| `seed` | Integer 1 to 2,000,000; all terrain derives from it |
-| `size` | 32 to 64 (default 44); `flatRadius` 10 to 20 (default 15) |
-| `theme` | 8 hex colors `#RRGGBB` (sky, fog, ground, groundAccent, dirt, foliage, structure, accent) |
-| `spawn` | `[x, z]` within the flat area, default `[0, 7.5]` |
-| `npcs[]` | 1-6; id, name, role, color, `position [x,z]` inside the flat radius, greeting, optional `missionId` |
-| `structures[]` | 0-14; `kind` is `house \| tower \| campfire \| crystal \| terminal`; optional `rotation` |
-| `missions[]` | 1-6; id, `worldId` (must equal world id), title, summary, objective, `skillIds` (catalog ids), `npcId` (must exist), `marker [x,z]`, difficulty, `estimatedMinutes` 3-90, `xpReward` 40-400 |
-| `missions[].dialogue` | `offer`, `inProgress`, `completed` (20-400 chars each) |
-| `missions[].challenge` | `language` (currently only `javascript` is runnable), title, description, objective, `instructions[]` (1-8), `hints[]` (1-5), `starterCode`, `entryPoint` (valid JS identifier), `tests[]` |
-| `tests[]` | 1-10; id, description, `input: unknown[]` (JSON values only), `expected: unknown` (JSON value) |
+| Part                   | Rules                                                                                                                                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| World ids              | `^[a-z0-9-]+$`, max 60 chars; built-ins are `js-foundry` and `dsa-citadel`                                                                                                                  |
+| Title / subtitle       | 2-50 chars / 2-90 chars                                                                                                                                                                     |
+| `seed`                 | Integer 1 to 2,000,000; all terrain derives from it                                                                                                                                         |
+| `size`                 | 32 to 64 (default 44); `flatRadius` 10 to 20 (default 15)                                                                                                                                   |
+| `theme`                | 8 hex colors `#RRGGBB` (sky, fog, ground, groundAccent, dirt, foliage, structure, accent)                                                                                                   |
+| `spawn`                | `[x, z]` within the flat area, default `[0, 7.5]`                                                                                                                                           |
+| `npcs[]`               | 1-6; id, name, role, color, `position [x,z]` inside the flat radius, greeting, optional `missionId`                                                                                         |
+| `structures[]`         | 0-14; `kind` is `house \| tower \| campfire \| crystal \| terminal`; optional `rotation`                                                                                                    |
+| `missions[]`           | 1-6; id, `worldId` (must equal world id), title, summary, objective, `skillIds` (catalog ids), `npcId` (must exist), `marker [x,z]`, difficulty, `estimatedMinutes` 3-90, `xpReward` 40-400 |
+| `missions[].dialogue`  | `offer`, `inProgress`, `completed` (20-400 chars each)                                                                                                                                      |
+| `missions[].challenge` | `language` (currently only `javascript` is runnable), title, description, objective, `instructions[]` (1-8), `hints[]` (1-5), `starterCode`, `entryPoint` (valid JS identifier), `tests[]`  |
+| `tests[]`              | 1-10; id, description, `input: unknown[]` (JSON values only), `expected: unknown` (JSON value)                                                                                              |
 
 `validateWorldSpec(input)` returns `{ success: true, data }` or `{ success: false, error }` with a
 readable first issue. The schema also checks cross-references: every mission `npcId` exists, and
@@ -351,9 +356,9 @@ Service result (`RunResult`): `status` is `passed \| failed \| error \| timeout`
 
 ### Languages without a runtime
 
-| Language | State |
-| --- | --- |
-| JavaScript | Runs locally in the browser worker |
+| Language             | State                                                        |
+| -------------------- | ------------------------------------------------------------ |
+| JavaScript           | Runs locally in the browser worker                           |
 | Python, Java, C, C++ | **Not executed.** Shown as "runtime not connected" in the UI |
 
 Do not claim a language can run until its runner is integrated end to end.
@@ -384,13 +389,13 @@ those languages disabled with an honest message.
 
 Components never call routes directly. Each route has a typed wrapper in `apps/web/services/`:
 
-| Route | Service function |
-| --- | --- |
-| `/api/ai/chat` | `streamCareerChat` (`ai.service.ts`) — parses SSE `delta`/`meta`/`done` |
-| `/api/ai/hint` | `requestHint` (`ai.service.ts`) |
-| `/api/roadmap` | `generateRoadmap` (`roadmap.service.ts`) |
-| `/api/game/generate` | `generateWorld` (`game.service.ts`) |
-| `/api/health` | Not used by UI directly |
+| Route                | Service function                                                        |
+| -------------------- | ----------------------------------------------------------------------- |
+| `/api/ai/chat`       | `streamCareerChat` (`ai.service.ts`) — parses SSE `delta`/`meta`/`done` |
+| `/api/ai/hint`       | `requestHint` (`ai.service.ts`)                                         |
+| `/api/roadmap`       | `generateRoadmap` (`roadmap.service.ts`)                                |
+| `/api/game/generate` | `generateWorld` (`game.service.ts`)                                     |
+| `/api/health`        | Not used by UI directly                                                 |
 
 All wrappers throw `Error` with the server's `error.message` when a request fails, and the calling
 hook shows it in the UI.

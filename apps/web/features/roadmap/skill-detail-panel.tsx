@@ -1,15 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import {
-  CheckCircle2,
-  Clock,
-  Lock,
-  Play,
-  Target,
-  Trophy,
-  X,
-} from 'lucide-react';
+import { CheckCircle2, Clock, Lock, Play, Target, Trophy, X } from 'lucide-react';
 import {
   SKILL_MAP,
   computeSkillMastery,
@@ -68,40 +60,42 @@ export function SkillDetailPanel({
             <Badge tone={status.tone}>{status.label}</Badge>
             <Badge tone="neutral">{skill.difficulty}</Badge>
           </div>
-          <h3 className="mt-2.5 text-lg font-bold tracking-tight text-ink">{skill.name}</h3>
+          <h3 className="text-ink mt-2.5 text-lg font-bold tracking-tight">{skill.name}</h3>
         </div>
         <button
           type="button"
           onClick={onClose}
-          className="rounded-lg p-1.5 text-muted transition hover:bg-surface-2 hover:text-ink"
+          className="text-muted hover:bg-surface-2 hover:text-ink rounded-lg p-1.5 transition"
           aria-label="Close skill details"
         >
           <X className="h-4 w-4" />
         </button>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
+      <div className="text-muted mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
         <span className="inline-flex items-center gap-1.5">
           <Clock className="h-3.5 w-3.5" aria-hidden="true" />
           {formatMinutes(skill.estimatedHours * 60)} estimated
         </span>
         <span className="inline-flex items-center gap-1.5">
           <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
-          {mastery.total > 0 ? `${mastery.completed}/${mastery.total} missions` : 'No playable mission yet'}
+          {mastery.total > 0
+            ? `${mastery.completed}/${mastery.total} missions`
+            : 'No playable mission yet'}
         </span>
       </div>
 
-      <p className="mt-3 text-sm leading-relaxed text-muted">{skill.description}</p>
+      <p className="text-muted mt-3 text-sm leading-relaxed">{skill.description}</p>
 
-      <div className="mt-4 rounded-xl border border-primary/30 bg-primary/[0.07] p-3.5">
+      <div className="border-primary/30 bg-primary/[0.07] mt-4 rounded-xl border p-3.5">
         <p className="label-caps text-[#C4BBFF]">Why it is on your path</p>
-        <p className="mt-1.5 text-sm leading-relaxed text-ink/90">{entry.why}</p>
+        <p className="text-ink/90 mt-1.5 text-sm leading-relaxed">{entry.why}</p>
       </div>
 
       {mastery.total > 0 ? (
         <div className="mt-4">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-semibold text-ink">Mission mastery</span>
+            <span className="text-ink font-semibold">Mission mastery</span>
             <span className="text-muted">{mastery.percent}%</span>
           </div>
           <Progress
@@ -117,8 +111,8 @@ export function SkillDetailPanel({
         <p className="label-caps">Learning objectives</p>
         <ul className="mt-2 space-y-1.5">
           {skill.objectives.map((objective) => (
-            <li key={objective} className="flex items-start gap-2 text-sm text-ink/85">
-              <Target className="mt-0.5 h-3.5 w-3.5 shrink-0 text-secondary" aria-hidden="true" />
+            <li key={objective} className="text-ink/85 flex items-start gap-2 text-sm">
+              <Target className="text-secondary mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               {objective}
             </li>
           ))}
@@ -132,14 +126,14 @@ export function SkillDetailPanel({
             {prerequisites.map((prereq) => (
               <li
                 key={prereq.id}
-                className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg/50 px-2.5 py-1 text-xs text-ink"
+                className="border-line bg-bg/50 text-ink inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs"
               >
                 {prereq.status === 'known' ? (
-                  <CheckCircle2 className="h-3 w-3 text-success" aria-hidden="true" />
+                  <CheckCircle2 className="text-success h-3 w-3" aria-hidden="true" />
                 ) : prereq.status === 'locked' ? (
-                  <Lock className="h-3 w-3 text-muted" aria-hidden="true" />
+                  <Lock className="text-muted h-3 w-3" aria-hidden="true" />
                 ) : (
-                  <Play className="h-3 w-3 text-primary-soft" aria-hidden="true" />
+                  <Play className="text-primary-soft h-3 w-3" aria-hidden="true" />
                 )}
                 {prereq.name}
               </li>
@@ -147,13 +141,15 @@ export function SkillDetailPanel({
           </ul>
         </div>
       ) : (
-        <p className="mt-5 text-xs text-muted">No prerequisites. You can start this skill right away.</p>
+        <p className="text-muted mt-5 text-xs">
+          No prerequisites. You can start this skill right away.
+        </p>
       )}
 
       <div className="mt-5">
         <p className="label-caps">Missions</p>
         {missions.length === 0 ? (
-          <div className="mt-2 rounded-xl border border-dashed border-line p-4 text-sm leading-relaxed text-muted">
+          <div className="border-line text-muted mt-2 rounded-xl border border-dashed p-4 text-sm leading-relaxed">
             No playable mission exists for this skill yet. The concepts stay on your roadmap, and
             you can ask the AI mentor for practice ideas in the meantime.
           </div>
@@ -164,13 +160,14 @@ export function SkillDetailPanel({
               return (
                 <li
                   key={mission.id}
-                  className="rounded-xl border border-line bg-surface-2/50 p-3.5"
+                  className="border-line bg-surface-2/50 rounded-xl border p-3.5"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-ink">{mission.title}</p>
-                      <p className="mt-0.5 text-xs text-muted">
-                        {world.title} · {formatMinutes(mission.estimatedMinutes)} · +{mission.xpReward} XP
+                      <p className="text-ink text-sm font-semibold">{mission.title}</p>
+                      <p className="text-muted mt-0.5 text-xs">
+                        {world.title} · {formatMinutes(mission.estimatedMinutes)} · +
+                        {mission.xpReward} XP
                       </p>
                     </div>
                     {done ? (
@@ -182,9 +179,13 @@ export function SkillDetailPanel({
                       <Badge tone="primary">Open</Badge>
                     )}
                   </div>
-                  <p className="mt-2 text-xs leading-relaxed text-muted">{mission.objective}</p>
+                  <p className="text-muted mt-2 text-xs leading-relaxed">{mission.objective}</p>
                   <div className="mt-3 flex flex-wrap gap-2">
-                    <ButtonLink href={`/missions/${mission.id}`} size="sm" variant={done ? 'outline' : 'primary'}>
+                    <ButtonLink
+                      href={`/missions/${mission.id}`}
+                      size="sm"
+                      variant={done ? 'outline' : 'primary'}
+                    >
                       <Play className="h-3.5 w-3.5" aria-hidden="true" />
                       {done ? 'Review mission' : 'Start mission'}
                     </ButtonLink>
@@ -201,7 +202,7 @@ export function SkillDetailPanel({
 
       <Link
         href="/assistant"
-        className="mt-5 inline-flex text-xs font-semibold text-secondary hover:underline"
+        className="text-secondary mt-5 inline-flex text-xs font-semibold hover:underline"
       >
         Ask the AI mentor about this skill →
       </Link>

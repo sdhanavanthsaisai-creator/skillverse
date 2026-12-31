@@ -1,13 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
-import {
-  CheckCircle2,
-  Clock,
-  Lock,
-  Play,
-  type LucideIcon,
-} from 'lucide-react';
+import { CheckCircle2, Clock, Lock, Play, type LucideIcon } from 'lucide-react';
 import {
   SKILL_MAP,
   cn,
@@ -74,7 +68,7 @@ export function RoadmapGraph({
         style={{ width: layout.width, height: layout.height, minWidth: '100%' }}
       >
         <div
-          className="pointer-events-none absolute inset-0 bg-grid-voxel opacity-30"
+          className="bg-grid-voxel pointer-events-none absolute inset-0 opacity-30"
           aria-hidden="true"
         />
         <svg
@@ -127,19 +121,22 @@ export function RoadmapGraph({
               className={cn(
                 'absolute flex flex-col justify-between rounded-2xl border p-3.5 text-left transition duration-200',
                 meta.node,
-                selected && 'ring-2 ring-secondary ring-offset-2 ring-offset-bg',
+                selected && 'ring-secondary ring-offset-bg ring-2 ring-offset-2',
               )}
               style={{ left: node.x, top: node.y, width: NODE_WIDTH, height: NODE_HEIGHT }}
             >
               <div className="flex items-start justify-between gap-2">
-                <span className="line-clamp-2 text-sm font-bold leading-snug text-ink">
+                <span className="text-ink line-clamp-2 text-sm font-bold leading-snug">
                   {skill.name}
                 </span>
-                <Icon className={cn('mt-0.5 h-4 w-4 shrink-0', meta.iconColor)} aria-hidden="true" />
+                <Icon
+                  className={cn('mt-0.5 h-4 w-4 shrink-0', meta.iconColor)}
+                  aria-hidden="true"
+                />
               </div>
 
               <div>
-                <div className="flex items-center gap-2 text-[11px] text-muted">
+                <div className="text-muted flex items-center gap-2 text-[11px]">
                   <span className="inline-flex items-center gap-1">
                     <Clock className="h-3 w-3" aria-hidden="true" />
                     {formatMinutes(skill.estimatedHours * 60)}
@@ -154,7 +151,7 @@ export function RoadmapGraph({
                     label={`${skill.name} progress`}
                   />
                 ) : (
-                  <p className="mt-1.5 text-[11px] font-medium text-muted">{meta.label}</p>
+                  <p className="text-muted mt-1.5 text-[11px] font-medium">{meta.label}</p>
                 )}
               </div>
             </button>

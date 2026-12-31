@@ -23,7 +23,7 @@ export function AchievementsCard({ unlocked }: { unlocked: string[] }) {
           <CardLabel>Achievements</CardLabel>
           <CardTitle className="mt-1">Trophy shelf</CardTitle>
         </div>
-        <span className="rounded-full border border-line bg-surface-2 px-2.5 py-1 text-xs font-semibold text-ink">
+        <span className="border-line bg-surface-2 text-ink rounded-full border px-2.5 py-1 text-xs font-semibold">
           {unlocked.length}/{ACHIEVEMENTS.length}
         </span>
       </div>
@@ -43,7 +43,9 @@ export function AchievementsCard({ unlocked }: { unlocked: string[] }) {
               <span
                 className={cn(
                   'grid h-9 w-9 shrink-0 place-items-center rounded-xl border',
-                  isUnlocked ? TIER_STYLES[achievement.tier] : 'border-line bg-surface-2 text-muted',
+                  isUnlocked
+                    ? TIER_STYLES[achievement.tier]
+                    : 'border-line bg-surface-2 text-muted',
                 )}
               >
                 {isUnlocked ? (
@@ -53,8 +55,8 @@ export function AchievementsCard({ unlocked }: { unlocked: string[] }) {
                 )}
               </span>
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-ink">{achievement.title}</p>
-                <p className="truncate text-xs text-muted">{achievement.description}</p>
+                <p className="text-ink truncate text-sm font-semibold">{achievement.title}</p>
+                <p className="text-muted truncate text-xs">{achievement.description}</p>
               </div>
             </li>
           );

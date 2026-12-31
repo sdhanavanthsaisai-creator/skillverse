@@ -47,21 +47,24 @@ export function Toaster() {
               exit={{ opacity: 0, x: 24, scale: 0.97 }}
               transition={{ duration: 0.2, ease: 'easeOut' }}
               className={cn(
-                'pointer-events-auto flex items-start gap-3 rounded-xl border p-3.5 shadow-card',
+                'shadow-card pointer-events-auto flex items-start gap-3 rounded-xl border p-3.5',
                 toneStyles[toast.tone],
               )}
             >
-              <Icon className={cn('mt-0.5 h-4 w-4 shrink-0', iconColors[toast.tone])} aria-hidden="true" />
+              <Icon
+                className={cn('mt-0.5 h-4 w-4 shrink-0', iconColors[toast.tone])}
+                aria-hidden="true"
+              />
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-semibold">{toast.title}</p>
                 {toast.description ? (
-                  <p className="text-xs leading-relaxed text-muted">{toast.description}</p>
+                  <p className="text-muted text-xs leading-relaxed">{toast.description}</p>
                 ) : null}
               </div>
               <button
                 type="button"
                 onClick={() => dismissToast(toast.id)}
-                className="rounded-md p-1 text-muted transition hover:bg-surface-2 hover:text-ink"
+                className="text-muted hover:bg-surface-2 hover:text-ink rounded-md p-1 transition"
                 aria-label="Dismiss notification"
               >
                 <X className="h-3.5 w-3.5" />

@@ -36,7 +36,7 @@ export function ResetProgressCard() {
     <Card className="border-danger/25">
       <CardLabel className="text-danger">Local data</CardLabel>
       <CardTitle className="mt-1">Start over</CardTitle>
-      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+      <p className="text-muted mt-2 max-w-2xl text-sm leading-relaxed">
         Reset clears your profile, XP, completed missions, achievements, roadmap and saved code
         drafts in this browser. Data already synced to your Supabase account is not deleted.
       </p>
@@ -46,7 +46,7 @@ export function ResetProgressCard() {
       </Button>
 
       <Modal open={open} onClose={() => setOpen(false)} title="Reset local progress?">
-        <p className="text-sm leading-relaxed text-muted">
+        <p className="text-muted text-sm leading-relaxed">
           This removes your profile, XP, streak, missions, achievements, roadmap and code drafts
           from this browser. This action cannot be undone.
         </p>

@@ -44,25 +44,28 @@ export function Modal({
           <button
             type="button"
             aria-label="Close dialog"
-            className="absolute inset-0 cursor-default bg-bg/80 backdrop-blur-sm"
+            className="bg-bg/80 absolute inset-0 cursor-default backdrop-blur-sm"
             onClick={onClose}
           />
           <motion.div
             role="dialog"
             aria-modal="true"
             aria-label={title ?? 'Dialog'}
-            className={cn('panel relative z-10 max-h-[88vh] w-full max-w-lg overflow-y-auto p-6', className)}
+            className={cn(
+              'panel relative z-10 max-h-[88vh] w-full max-w-lg overflow-y-auto p-6',
+              className,
+            )}
             initial={{ opacity: 0, y: 16, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
           >
             <div className="mb-4 flex items-start justify-between gap-4">
-              {title ? <h2 className="text-lg font-bold text-ink">{title}</h2> : <span />}
+              {title ? <h2 className="text-ink text-lg font-bold">{title}</h2> : <span />}
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg p-1.5 text-muted transition hover:bg-surface-2 hover:text-ink"
+                className="text-muted hover:bg-surface-2 hover:text-ink rounded-lg p-1.5 transition"
                 aria-label="Close"
               >
                 <X className="h-4 w-4" />

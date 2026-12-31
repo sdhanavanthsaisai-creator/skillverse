@@ -110,7 +110,8 @@ export async function POST(request: Request) {
     .map((skillId) => {
       const skill = SKILL_MAP[skillId];
       if (!skill) return '';
-      const prereqs = skill.prerequisites.map((id) => SKILL_MAP[id]?.name ?? id).join(', ') || 'none';
+      const prereqs =
+        skill.prerequisites.map((id) => SKILL_MAP[id]?.name ?? id).join(', ') || 'none';
       return `- ${skill.id} | ${skill.name} | ${skill.difficulty} | ~${skill.estimatedHours}h | prerequisites: ${prereqs} | covers: ${skill.objectives.join('; ')}`;
     })
     .filter(Boolean)

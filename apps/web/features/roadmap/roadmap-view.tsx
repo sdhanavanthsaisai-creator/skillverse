@@ -120,7 +120,7 @@ export function RoadmapView() {
     .reduce((sum, entry) => sum + (SKILL_MAP[entry.skillId]?.estimatedHours ?? 0), 0);
 
   const selectedEntry = selectedSkillId
-    ? plan.skills.find((entry) => entry.skillId === selectedSkillId) ?? null
+    ? (plan.skills.find((entry) => entry.skillId === selectedSkillId) ?? null)
     : null;
 
   const regenerate = async () => {
@@ -190,7 +190,7 @@ export function RoadmapView() {
       {error ? (
         <div
           role="alert"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger"
+          className="border-danger/40 bg-danger/10 text-danger flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm"
         >
           <span className="flex items-start gap-2">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
@@ -203,7 +203,7 @@ export function RoadmapView() {
       ) : null}
 
       {plan.note ? (
-        <p className="rounded-xl border border-warning/30 bg-warning/[0.07] px-4 py-3 text-sm leading-relaxed text-warning">
+        <p className="border-warning/30 bg-warning/[0.07] text-warning rounded-xl border px-4 py-3 text-sm leading-relaxed">
           {plan.note}
         </p>
       ) : null}
@@ -211,9 +211,14 @@ export function RoadmapView() {
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Card className="p-5">
           <CardLabel>Roadmap progress</CardLabel>
-          <p className="mt-1 text-2xl font-bold text-ink">{progress.percent}%</p>
-          <Progress className="mt-2" value={progress.percent} tone="secondary" label="Roadmap progress" />
-          <p className="mt-1.5 text-xs text-muted">
+          <p className="text-ink mt-1 text-2xl font-bold">{progress.percent}%</p>
+          <Progress
+            className="mt-2"
+            value={progress.percent}
+            tone="secondary"
+            label="Roadmap progress"
+          />
+          <p className="text-muted mt-1.5 text-xs">
             {progress.done} of {progress.total} skills covered
           </p>
         </Card>
@@ -221,41 +226,39 @@ export function RoadmapView() {
           <CardLabel>Skill mix</CardLabel>
           <ul className="mt-2 space-y-1.5 text-sm">
             <li className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 text-muted">
-                <CheckCircle2 className="h-4 w-4 text-success" aria-hidden="true" />
+              <span className="text-muted inline-flex items-center gap-2">
+                <CheckCircle2 className="text-success h-4 w-4" aria-hidden="true" />
                 Known
               </span>
-              <span className="font-semibold text-ink">{knownCount}</span>
+              <span className="text-ink font-semibold">{knownCount}</span>
             </li>
             <li className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 text-muted">
-                <Play className="h-4 w-4 text-primary-soft" aria-hidden="true" />
+              <span className="text-muted inline-flex items-center gap-2">
+                <Play className="text-primary-soft h-4 w-4" aria-hidden="true" />
                 Next up
               </span>
-              <span className="font-semibold text-ink">{availableCount}</span>
+              <span className="text-ink font-semibold">{availableCount}</span>
             </li>
             <li className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 text-muted">
-                <Lock className="h-4 w-4 text-muted" aria-hidden="true" />
+              <span className="text-muted inline-flex items-center gap-2">
+                <Lock className="text-muted h-4 w-4" aria-hidden="true" />
                 Locked
               </span>
-              <span className="font-semibold text-ink">{lockedCount}</span>
+              <span className="text-ink font-semibold">{lockedCount}</span>
             </li>
           </ul>
         </Card>
         <Card className="p-5">
           <CardLabel>Time to goal</CardLabel>
-          <p className="mt-1 text-2xl font-bold text-ink">
-            {formatMinutes(remainingHours * 60)}
-          </p>
-          <p className="mt-1.5 text-xs leading-relaxed text-muted">
+          <p className="text-ink mt-1 text-2xl font-bold">{formatMinutes(remainingHours * 60)}</p>
+          <p className="text-muted mt-1.5 text-xs leading-relaxed">
             Estimated study time for the {availableCount + lockedCount} skills still open.
           </p>
         </Card>
         <Card className="p-5">
           <CardLabel>Target role</CardLabel>
-          <p className="mt-1 text-base font-bold text-ink">{career ? career.title : 'Your goal'}</p>
-          <p className="mt-1 text-xs leading-relaxed text-muted">
+          <p className="text-ink mt-1 text-base font-bold">{career ? career.title : 'Your goal'}</p>
+          <p className="text-muted mt-1 text-xs leading-relaxed">
             {career
               ? `${career.salaryRangeLpa[0]}–${career.salaryRangeLpa[1]} LPA target · ${career.targetRoles.slice(0, 2).join(', ')}`
               : 'Update your career goal in onboarding.'}
@@ -270,25 +273,26 @@ export function RoadmapView() {
               <CardLabel>Interactive graph</CardLabel>
               <CardTitle className="mt-1">Prerequisites and learning order</CardTitle>
             </div>
-            <div className="flex flex-wrap items-center gap-3 text-[11px] text-muted">
+            <div className="text-muted flex flex-wrap items-center gap-3 text-[11px]">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
+                <span className="bg-success h-2 w-2 rounded-full" aria-hidden="true" />
                 Known
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
+                <span className="bg-primary h-2 w-2 rounded-full" aria-hidden="true" />
                 Next up
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-line" aria-hidden="true" />
+                <span className="bg-line h-2 w-2 rounded-full" aria-hidden="true" />
                 Locked
               </span>
             </div>
           </div>
 
-          <p className="mt-2 flex items-center gap-1.5 text-xs text-muted">
+          <p className="text-muted mt-2 flex items-center gap-1.5 text-xs">
             <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-            Scroll sideways to see every stage. Select a node to inspect its objectives and missions.
+            Scroll sideways to see every stage. Select a node to inspect its objectives and
+            missions.
           </p>
 
           <div className="mt-4">
@@ -307,11 +311,11 @@ export function RoadmapView() {
           <Card className="sticky top-[76px] h-fit max-h-[calc(100dvh-100px)] overflow-y-auto">
             {detailPanel ?? (
               <div className="flex flex-col items-center gap-2 py-8 text-center">
-                <span className="grid h-11 w-11 place-items-center rounded-2xl border border-line bg-surface-2">
-                  <Map className="h-5 w-5 text-primary-soft" aria-hidden="true" />
+                <span className="border-line bg-surface-2 grid h-11 w-11 place-items-center rounded-2xl border">
+                  <Map className="text-primary-soft h-5 w-5" aria-hidden="true" />
                 </span>
-                <p className="text-sm font-semibold text-ink">Select a skill node</p>
-                <p className="max-w-[220px] text-xs leading-relaxed text-muted">
+                <p className="text-ink text-sm font-semibold">Select a skill node</p>
+                <p className="text-muted max-w-[220px] text-xs leading-relaxed">
                   Its prerequisites, objectives, duration and missions show up here.
                 </p>
               </div>

@@ -63,7 +63,8 @@ export function layoutRoadmap(skills: RoadmapSkillEntry[]): RoadmapLayout {
   }
 
   const maxLayer = layers.size > 0 ? Math.max(...Array.from(layers.keys())) : 0;
-  const maxRows = layers.size > 0 ? Math.max(...Array.from(layers.values()).map((l) => l.length)) : 1;
+  const maxRows =
+    layers.size > 0 ? Math.max(...Array.from(layers.values()).map((l) => l.length)) : 1;
   const height = PAD_Y * 2 + maxRows * NODE_HEIGHT + (maxRows - 1) * ROW_GAP;
 
   const nodes: PositionedNode[] = [];

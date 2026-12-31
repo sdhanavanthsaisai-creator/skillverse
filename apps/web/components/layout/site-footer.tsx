@@ -35,15 +35,15 @@ const FOOTER_COLUMNS = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line/60 bg-bg/70">
+    <footer className="border-line/60 bg-bg/70 border-t">
       <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.2fr_2fr] lg:px-8">
         <div className="space-y-4">
           <Logo />
-          <p className="max-w-sm text-sm leading-relaxed text-muted">
+          <p className="text-muted max-w-sm text-sm leading-relaxed">
             Career goals become personalized learning adventures. Learn real skills through
             AI-generated interactive games.
           </p>
-          <p className="text-xs text-muted/80">Built for learners who build.</p>
+          <p className="text-muted/80 text-xs">Built for learners who build.</p>
         </div>
 
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
@@ -60,14 +60,14 @@ export function SiteFooter() {
                           href={link.href}
                           target="_blank"
                           rel="noreferrer noopener"
-                          className="text-sm text-muted transition hover:text-ink"
+                          className="text-muted hover:text-ink text-sm transition"
                         >
                           {link.label}
                         </a>
                       ) : (
                         <Link
                           href={link.href}
-                          className="text-sm text-muted transition hover:text-ink"
+                          className="text-muted hover:text-ink text-sm transition"
                         >
                           {link.label}
                         </Link>
@@ -81,8 +81,8 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-line/60">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <div className="border-line/60 border-t">
+        <div className="text-muted mx-auto flex w-full max-w-7xl flex-col gap-2 px-4 py-5 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>© {new Date().getFullYear()} SkillVerse. All rights reserved.</p>
           <p>Learning paths for Python, Java, C, C++, JavaScript, SQL, DSA, AI/ML and more.</p>
         </div>

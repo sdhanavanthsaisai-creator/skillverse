@@ -25,8 +25,8 @@ export function NpcDialogue({ world }: { world: WorldSpec }) {
 
   const npc = npcId ? world.npcs.find((item) => item.id === npcId) : undefined;
   const mission = npc
-    ? (npc.missionId ? world.missions.find((item) => item.id === npc.missionId) : undefined) ??
-      world.missions.find((item) => item.npcId === npc.id)
+    ? ((npc.missionId ? world.missions.find((item) => item.id === npc.missionId) : undefined) ??
+      world.missions.find((item) => item.npcId === npc.id))
     : undefined;
 
   const completed = mission
@@ -69,7 +69,7 @@ export function NpcDialogue({ world }: { world: WorldSpec }) {
           <div
             role="dialog"
             aria-label={`Dialogue with ${npc.name}`}
-            className="w-full max-w-2xl rounded-2xl border border-line bg-bg/95 p-4 shadow-card sm:p-5"
+            className="border-line bg-bg/95 shadow-card w-full max-w-2xl rounded-2xl border p-4 sm:p-5"
           >
             <div className="flex items-start gap-3">
               <span
@@ -81,23 +81,23 @@ export function NpcDialogue({ world }: { world: WorldSpec }) {
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-sm font-bold text-ink">
-                    {npc.name} <span className="font-medium text-muted">· {npc.role}</span>
+                  <p className="text-ink text-sm font-bold">
+                    {npc.name} <span className="text-muted font-medium">· {npc.role}</span>
                   </p>
                   <button
                     type="button"
                     onClick={closeDialogue}
-                    className="rounded-lg p-1.5 text-muted transition hover:bg-surface-2 hover:text-ink"
+                    className="text-muted hover:bg-surface-2 hover:text-ink rounded-lg p-1.5 transition"
                     aria-label="Close dialogue"
                   >
                     <X className="h-4 w-4" />
                   </button>
                 </div>
-                <p className="mt-1.5 min-h-[48px] text-sm leading-relaxed text-ink/90">
+                <p className="text-ink/90 mt-1.5 min-h-[48px] text-sm leading-relaxed">
                   {shown}
                   {!done ? (
                     <span
-                      className="ml-0.5 inline-block h-4 w-1.5 translate-y-0.5 animate-blink bg-secondary"
+                      className="animate-blink bg-secondary ml-0.5 inline-block h-4 w-1.5 translate-y-0.5"
                       aria-hidden="true"
                     />
                   ) : null}
@@ -106,9 +106,9 @@ export function NpcDialogue({ world }: { world: WorldSpec }) {
             </div>
 
             {mission ? (
-              <div className="mt-4 rounded-xl border border-line bg-surface/80 p-3.5">
+              <div className="border-line bg-surface/80 mt-4 rounded-xl border p-3.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="text-sm font-bold text-ink">{mission.title}</p>
+                  <p className="text-ink text-sm font-bold">{mission.title}</p>
                   {completed ? (
                     <Badge tone="success">Completed</Badge>
                   ) : accepted ? (
@@ -117,14 +117,14 @@ export function NpcDialogue({ world }: { world: WorldSpec }) {
                     <Badge tone="primary">New mission</Badge>
                   )}
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-muted">{mission.objective}</p>
-                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted">
+                <p className="text-muted mt-1.5 text-xs leading-relaxed">{mission.objective}</p>
+                <div className="text-muted mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px]">
                   <span className="capitalize">{mission.difficulty}</span>
                   <span className="inline-flex items-center gap-1">
                     <Clock className="h-3 w-3" aria-hidden="true" />
                     {formatMinutes(mission.estimatedMinutes)}
                   </span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-secondary">
+                  <span className="text-secondary inline-flex items-center gap-1 font-semibold">
                     <Trophy className="h-3 w-3" aria-hidden="true" />+{mission.xpReward} XP
                   </span>
                   <span>{mission.challenge.language}</span>

@@ -7,8 +7,8 @@ const MonacoEditor = dynamic(() => import('@monaco-editor/react').then((mod) => 
   ssr: false,
   loading: () => (
     <div className="grid h-full place-items-center">
-      <div className="flex items-center gap-2 text-sm text-muted">
-        <Loader2 className="h-4 w-4 animate-spin text-secondary" aria-hidden="true" />
+      <div className="text-muted flex items-center gap-2 text-sm">
+        <Loader2 className="text-secondary h-4 w-4 animate-spin" aria-hidden="true" />
         Loading code editor...
       </div>
     </div>

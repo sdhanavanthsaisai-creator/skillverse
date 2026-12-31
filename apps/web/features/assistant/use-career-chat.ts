@@ -53,7 +53,9 @@ export function useCareerChat(profile: StudentProfile | null) {
           bufferRef.current = bufferRef.current.slice(3);
           setMessages((list) =>
             list.map((message) =>
-              message.id === assistantId ? { ...message, content: message.content + chunk } : message,
+              message.id === assistantId
+                ? { ...message, content: message.content + chunk }
+                : message,
             ),
           );
           return;

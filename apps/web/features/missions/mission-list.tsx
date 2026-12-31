@@ -95,11 +95,13 @@ export function MissionList() {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-xl">
             <CardLabel className="flex items-center gap-1.5 text-[#C4BBFF]">
-              <Sparkles className="h-3.5 w-3.5 text-secondary" aria-hidden="true" />
+              <Sparkles className="text-secondary h-3.5 w-3.5" aria-hidden="true" />
               AI World Forge
             </CardLabel>
-            <CardTitle className="mt-1.5 text-xl">Describe a world. Get playable missions.</CardTitle>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
+            <CardTitle className="mt-1.5 text-xl">
+              Describe a world. Get playable missions.
+            </CardTitle>
+            <p className="text-muted mt-2 text-sm leading-relaxed">
               The backend asks Gemini for a structured world spec, validates it, then the 3D engine
               renders it. AI output is data: it is never executed as code.
             </p>
@@ -110,7 +112,7 @@ export function MissionList() {
                   type="button"
                   onClick={() => setPrompt(example)}
                   disabled={forging}
-                  className="rounded-full border border-line bg-bg/50 px-3 py-1.5 text-[11px] font-medium text-muted transition hover:border-primary/45 hover:text-ink disabled:opacity-50"
+                  className="border-line bg-bg/50 text-muted hover:border-primary/45 hover:text-ink rounded-full border px-3 py-1.5 text-[11px] font-medium transition disabled:opacity-50"
                 >
                   {example}
                 </button>
@@ -130,19 +132,19 @@ export function MissionList() {
               maxLength={500}
               disabled={forging}
               placeholder="A crystal desert where students learn functions to open ruins..."
-              className="w-full resize-none rounded-xl border border-line bg-bg/70 px-3.5 py-3 text-sm text-ink placeholder:text-muted/60 transition focus:border-primary/70 focus:outline-none focus:ring-2 focus:ring-primary/25 disabled:opacity-60"
+              className="border-line bg-bg/70 text-ink placeholder:text-muted/60 focus:border-primary/70 focus:ring-primary/25 w-full resize-none rounded-xl border px-3.5 py-3 text-sm transition focus:outline-none focus:ring-2 disabled:opacity-60"
             />
             {forgeError ? (
               <p
                 role="alert"
-                className="flex items-start gap-2 rounded-xl border border-danger/40 bg-danger/10 px-3 py-2.5 text-xs leading-relaxed text-danger"
+                className="border-danger/40 bg-danger/10 text-danger flex items-start gap-2 rounded-xl border px-3 py-2.5 text-xs leading-relaxed"
               >
                 <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 {forgeError}
               </p>
             ) : null}
             <div className="flex items-center justify-between gap-3">
-              <span className="text-[11px] text-muted">Needs GEMINI_API_KEY on the server.</span>
+              <span className="text-muted text-[11px]">Needs GEMINI_API_KEY on the server.</span>
               <Button type="submit" disabled={forging || prompt.trim().length < 8}>
                 {forging ? <Spinner /> : <Wand2 className="h-4 w-4" aria-hidden="true" />}
                 {forging ? 'Forging world...' : 'Generate world with AI'}
@@ -155,13 +157,15 @@ export function MissionList() {
       {/* Worlds */}
       <div className="space-y-4">
         {worlds.map((world) => {
-          const doneCount = world.missions.filter((mission) => completedIds.includes(mission.id)).length;
+          const doneCount = world.missions.filter((mission) =>
+            completedIds.includes(mission.id),
+          ).length;
           const percent = world.missions.length
             ? Math.round((doneCount / world.missions.length) * 100)
             : 0;
           return (
             <Card key={world.id} className="p-0">
-              <div className="flex flex-col gap-4 border-b border-line/70 p-5 sm:flex-row sm:items-start sm:justify-between sm:p-6">
+              <div className="border-line/70 flex flex-col gap-4 border-b p-5 sm:flex-row sm:items-start sm:justify-between sm:p-6">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <CardLabel>{world.subtitle}</CardLabel>
@@ -170,7 +174,7 @@ export function MissionList() {
                     </Badge>
                   </div>
                   <CardTitle className="mt-1.5 text-xl">{world.title}</CardTitle>
-                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+                  <p className="text-muted mt-2 max-w-2xl text-sm leading-relaxed">
                     {world.description}
                   </p>
                   <div className="mt-3 flex items-center gap-3">
@@ -180,7 +184,7 @@ export function MissionList() {
                       tone={percent === 100 ? 'success' : 'secondary'}
                       label={`${world.title} mission progress`}
                     />
-                    <span className="shrink-0 text-xs font-medium text-muted">
+                    <span className="text-muted shrink-0 text-xs font-medium">
                       {doneCount}/{world.missions.length} missions
                     </span>
                   </div>
@@ -191,7 +195,7 @@ export function MissionList() {
                 </Button>
               </div>
 
-              <ul className="divide-y divide-line/60">
+              <ul className="divide-line/60 divide-y">
                 {world.missions.map((mission) => {
                   const done = completedIds.includes(mission.id);
                   return (
@@ -201,7 +205,7 @@ export function MissionList() {
                     >
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <p className="text-sm font-bold text-ink">{mission.title}</p>
+                          <p className="text-ink text-sm font-bold">{mission.title}</p>
                           {done ? (
                             <Badge tone="success">
                               <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
@@ -211,14 +215,14 @@ export function MissionList() {
                             <Badge tone="primary">Open</Badge>
                           )}
                         </div>
-                        <p className="mt-1 text-xs leading-relaxed text-muted">{mission.summary}</p>
-                        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted">
+                        <p className="text-muted mt-1 text-xs leading-relaxed">{mission.summary}</p>
+                        <div className="text-muted mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
                           <span className="capitalize">{mission.difficulty}</span>
                           <span className="inline-flex items-center gap-1">
                             <Clock className="h-3 w-3" aria-hidden="true" />
                             {formatMinutes(mission.estimatedMinutes)}
                           </span>
-                          <span className="inline-flex items-center gap-1 font-semibold text-secondary">
+                          <span className="text-secondary inline-flex items-center gap-1 font-semibold">
                             <Trophy className="h-3 w-3" aria-hidden="true" />+{mission.xpReward} XP
                           </span>
                           <span>

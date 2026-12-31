@@ -54,11 +54,22 @@ export function Trees({ world, trees }: { world: WorldSpec; trees: TreeSpec[] })
 
   return (
     <group>
-      <instancedMesh ref={trunkRef} args={[undefined, undefined, count]} castShadow receiveShadow frustumCulled={false}>
+      <instancedMesh
+        ref={trunkRef}
+        args={[undefined, undefined, count]}
+        castShadow
+        receiveShadow
+        frustumCulled={false}
+      >
         <boxGeometry args={[0.42, 1, 0.42]} />
         <meshStandardMaterial roughness={0.92} />
       </instancedMesh>
-      <instancedMesh ref={crownRef} args={[undefined, undefined, count]} castShadow frustumCulled={false}>
+      <instancedMesh
+        ref={crownRef}
+        args={[undefined, undefined, count]}
+        castShadow
+        frustumCulled={false}
+      >
         <boxGeometry args={[1, 1, 1]} />
         <meshStandardMaterial roughness={0.82} />
       </instancedMesh>

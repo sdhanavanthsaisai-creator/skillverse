@@ -14,11 +14,7 @@ import {
   Sparkles,
   Trophy,
 } from 'lucide-react';
-import {
-  SKILL_MAP,
-  computeSkillMastery,
-  formatMinutes,
-} from '@skillverse/shared';
+import { SKILL_MAP, computeSkillMastery, formatMinutes } from '@skillverse/shared';
 import { Badge } from '@/components/ui/badge';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -133,7 +129,8 @@ export function MissionWorkspace() {
       }. Only JavaScript is executed in this build. See docs/API_CONTRACT.md for the runner contract.`;
 
   const nextMission =
-    world.missions.find((item) => item.id !== mission.id && !completedIds.includes(item.id)) ?? null;
+    world.missions.find((item) => item.id !== mission.id && !completedIds.includes(item.id)) ??
+    null;
 
   const runTests = async (submit: boolean) => {
     if (running) return;
@@ -234,7 +231,9 @@ export function MissionWorkspace() {
       });
       setAiHints((list) => [...list, response.hint]);
     } catch (caught) {
-      setHintError(caught instanceof Error ? caught.message : 'Could not get an AI hint. Try again.');
+      setHintError(
+        caught instanceof Error ? caught.message : 'Could not get an AI hint. Try again.',
+      );
     } finally {
       setHintLoading(false);
     }
@@ -253,12 +252,12 @@ export function MissionWorkspace() {
         <div className="min-w-0">
           <Link
             href={`/world?world=${world.id}`}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-muted transition hover:text-ink"
+            className="text-muted hover:text-ink inline-flex items-center gap-1.5 text-xs font-medium transition"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Back to {world.title}
           </Link>
-          <h1 className="mt-1 truncate text-2xl font-bold tracking-tight text-ink">
+          <h1 className="text-ink mt-1 truncate text-2xl font-bold tracking-tight">
             {mission.title}
           </h1>
         </div>
@@ -282,17 +281,17 @@ export function MissionWorkspace() {
       {solved && (completion || completed) ? (
         <div
           role="status"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-success/40 bg-success/[0.08] px-4 py-3.5"
+          className="border-success/40 bg-success/[0.08] flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3.5"
         >
           <div className="flex items-center gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-success/40 bg-success/15 text-success">
+            <span className="border-success/40 bg-success/15 text-success grid h-10 w-10 shrink-0 place-items-center rounded-xl border">
               <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <p className="text-sm font-bold text-ink">
+              <p className="text-ink text-sm font-bold">
                 All tests passed. {skillNames ? `${skillNames} demonstrated.` : ''}
               </p>
-              <p className="text-xs text-muted">
+              <p className="text-muted text-xs">
                 {completion && completion.xpEarned > 0
                   ? `+${completion.xpEarned} XP earned. Career readiness and your skill profile are updated.`
                   : `Already completed earlier${mastery.total > 0 ? ` (${mastery.completed}/${mastery.total} missions for this skill)` : ''}. No extra XP for repeats.`}
@@ -337,7 +336,7 @@ export function MissionWorkspace() {
 
         {/* Center: editor */}
         <Card className="flex min-h-[520px] flex-col overflow-hidden p-0 xl:h-[calc(100dvh-268px)] xl:min-h-[560px]">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line/70 px-3.5 py-3">
+          <div className="border-line/70 flex flex-wrap items-center justify-between gap-2 border-b px-3.5 py-3">
             <div className="flex items-center gap-2">
               <label htmlFor="mission-language" className="sr-only">
                 Programming language
@@ -346,7 +345,7 @@ export function MissionWorkspace() {
                 id="mission-language"
                 value="javascript"
                 onChange={() => undefined}
-                className="h-9 rounded-lg border border-line bg-bg/70 px-2.5 text-xs font-medium text-ink focus:border-primary/70 focus:outline-none"
+                className="border-line bg-bg/70 text-ink focus:border-primary/70 h-9 rounded-lg border px-2.5 text-xs font-medium focus:outline-none"
               >
                 {LANGUAGE_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value} disabled={!option.available}>
@@ -367,7 +366,7 @@ export function MissionWorkspace() {
                 {hintLoading ? (
                   <Spinner className="h-3.5 w-3.5" />
                 ) : (
-                  <Lightbulb className="h-3.5 w-3.5 text-warning" aria-hidden="true" />
+                  <Lightbulb className="text-warning h-3.5 w-3.5" aria-hidden="true" />
                 )}
                 AI Hint
               </Button>
@@ -381,7 +380,11 @@ export function MissionWorkspace() {
                 onClick={() => void runTests(false)}
                 disabled={running || !runtimeAvailable}
               >
-                {running ? <Spinner className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" aria-hidden="true" />}
+                {running ? (
+                  <Spinner className="h-3.5 w-3.5" />
+                ) : (
+                  <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
                 Run
               </Button>
               <Button
@@ -407,9 +410,10 @@ export function MissionWorkspace() {
             />
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line/70 px-3.5 py-2.5 text-[11px] text-muted">
+          <div className="border-line/70 text-muted flex flex-wrap items-center justify-between gap-2 border-t px-3.5 py-2.5 text-[11px]">
             <span>
-              Entry point: <code className="font-mono text-secondary">{challenge.entryPoint ?? 'none'}</code>
+              Entry point:{' '}
+              <code className="text-secondary font-mono">{challenge.entryPoint ?? 'none'}</code>
             </span>
             <span>
               {runtimeAvailable

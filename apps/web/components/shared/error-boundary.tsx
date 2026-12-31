@@ -30,9 +30,9 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       return (
         this.props.fallback ?? (
           <div className="panel flex flex-col items-center gap-3 p-8 text-center">
-            <AlertTriangle className="h-8 w-8 text-warning" aria-hidden="true" />
-            <h2 className="text-lg font-bold text-ink">Something went wrong in this section.</h2>
-            <p className="max-w-sm text-sm text-muted">
+            <AlertTriangle className="text-warning h-8 w-8" aria-hidden="true" />
+            <h2 className="text-ink text-lg font-bold">Something went wrong in this section.</h2>
+            <p className="text-muted max-w-sm text-sm">
               Try again to reload the section. Your progress is saved on this device.
             </p>
             <Button variant="outline" onClick={() => this.setState({ hasError: false })}>

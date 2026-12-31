@@ -10,12 +10,12 @@ export const metadata: Metadata = { title: 'Student onboarding' };
 export default function OnboardingPage() {
   return (
     <div className="min-h-dvh">
-      <header className="border-b border-line/60 bg-bg/80">
+      <header className="border-line/60 bg-bg/80 border-b">
         <div className="mx-auto flex h-[72px] w-full max-w-5xl items-center justify-between px-4 sm:px-6">
           <Logo />
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted transition hover:text-ink"
+            className="text-muted hover:text-ink inline-flex items-center gap-1.5 text-sm font-medium transition"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to home
@@ -26,10 +26,10 @@ export default function OnboardingPage() {
       <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
         <div className="mb-6 max-w-2xl">
           <p className="label-caps text-secondary">Student onboarding</p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink">
+          <h1 className="text-ink mt-2 text-3xl font-bold tracking-tight">
             Let us shape your learning adventure.
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-muted">
+          <p className="text-muted mt-2 text-sm leading-relaxed">
             Six short steps. Your answers power the AI roadmap, the career assistant and the
             missions you see in your worlds.
           </p>

@@ -8,7 +8,10 @@ import {
 } from '@skillverse/game-schema';
 
 /** Resolve the world spec for the active world id, including AI-generated worlds. */
-export function resolveActiveWorld(activeWorldId: string, customWorld: WorldSpec | null): WorldSpec {
+export function resolveActiveWorld(
+  activeWorldId: string,
+  customWorld: WorldSpec | null,
+): WorldSpec {
   if (customWorld && customWorld.id === activeWorldId) return customWorld;
   return getWorldPreset(activeWorldId) ?? getWorldPreset(DEFAULT_WORLD_ID) ?? JS_FOUNDRY_WORLD;
 }

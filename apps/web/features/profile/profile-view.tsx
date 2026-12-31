@@ -191,41 +191,46 @@ export function ProfileView() {
             </span>
             <div className="min-w-0 flex-1">
               <p className="label-caps text-secondary">Player card</p>
-              <h2 className="mt-1 text-2xl font-bold tracking-tight text-ink">
+              <h2 className="text-ink mt-1 text-2xl font-bold tracking-tight">
                 {profile.fullName || 'Player'}
               </h2>
-              <p className="mt-0.5 text-sm text-muted">
+              <p className="text-muted mt-0.5 text-sm">
                 {career ? career.title : 'Career explorer'}
               </p>
 
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                <span className="inline-flex items-center gap-2 text-sm text-ink/85">
-                  <GraduationCap className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
+                <span className="text-ink/85 inline-flex items-center gap-2 text-sm">
+                  <GraduationCap className="text-muted h-4 w-4 shrink-0" aria-hidden="true" />
                   <span className="min-w-0 truncate">
                     {profile.college || 'College not set'}
                     {profile.degree ? ` · ${profile.degree}` : ''}
                   </span>
                 </span>
-                <span className="inline-flex items-center gap-2 text-sm text-ink/85">
-                  <Clock className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
+                <span className="text-ink/85 inline-flex items-center gap-2 text-sm">
+                  <Clock className="text-muted h-4 w-4 shrink-0" aria-hidden="true" />
                   {YEAR_LABEL[profile.academicYear] ?? profile.academicYear}
                 </span>
-                <span className="inline-flex items-center gap-2 text-sm text-ink/85">
-                  <Zap className="h-4 w-4 shrink-0 text-primary-soft" aria-hidden="true" />
+                <span className="text-ink/85 inline-flex items-center gap-2 text-sm">
+                  <Zap className="text-primary-soft h-4 w-4 shrink-0" aria-hidden="true" />
                   LVL {level} · {levelTitle(level)} · {formatNumber(xp)} XP
                 </span>
-                <span className="inline-flex items-center gap-2 text-sm text-ink/85">
-                  <Trophy className="h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
-                  {streak} day streak · {achievements.length}/{Object.keys(ACHIEVEMENT_MAP).length} badges
+                <span className="text-ink/85 inline-flex items-center gap-2 text-sm">
+                  <Trophy className="text-warning h-4 w-4 shrink-0" aria-hidden="true" />
+                  {streak} day streak · {achievements.length}/{Object.keys(ACHIEVEMENT_MAP).length}{' '}
+                  badges
                 </span>
               </div>
 
               <div className="mt-4">
-                <div className="flex items-center justify-between text-xs text-muted">
+                <div className="text-muted flex items-center justify-between text-xs">
                   <span>Level progress</span>
                   <span>{formatNumber(xp)} XP</span>
                 </div>
-                <Progress className="mt-1.5" value={levelProgress(xp) * 100} label="Level progress" />
+                <Progress
+                  className="mt-1.5"
+                  value={levelProgress(xp) * 100}
+                  label="Level progress"
+                />
               </div>
             </div>
           </div>
@@ -238,7 +243,7 @@ export function ProfileView() {
             <CardTitle className="text-lg">{career ? career.title : 'No career goal'}</CardTitle>
             <Badge tone="secondary">{readiness.percent}% ready</Badge>
           </div>
-          <p className="mt-2 text-sm leading-relaxed text-muted">
+          <p className="text-muted mt-2 text-sm leading-relaxed">
             {career
               ? career.description
               : 'Add a career goal in onboarding to see career readiness.'}
@@ -257,11 +262,16 @@ export function ProfileView() {
                 <p className="label-caps text-success">Covered skills</p>
                 <ul className="mt-1.5 space-y-1">
                   {readiness.coveredSkillIds.length === 0 ? (
-                    <li className="text-xs text-muted">None yet. Start with your next roadmap skill.</li>
+                    <li className="text-muted text-xs">
+                      None yet. Start with your next roadmap skill.
+                    </li>
                   ) : (
                     readiness.coveredSkillIds.map((skillId) => (
-                      <li key={skillId} className="flex items-center gap-1.5 text-xs text-ink/85">
-                        <CheckCircle2 className="h-3 w-3 shrink-0 text-success" aria-hidden="true" />
+                      <li key={skillId} className="text-ink/85 flex items-center gap-1.5 text-xs">
+                        <CheckCircle2
+                          className="text-success h-3 w-3 shrink-0"
+                          aria-hidden="true"
+                        />
                         {SKILL_MAP[skillId]?.name ?? skillId}
                       </li>
                     ))
@@ -272,11 +282,11 @@ export function ProfileView() {
                 <p className="label-caps text-warning">Missing skills</p>
                 <ul className="mt-1.5 space-y-1">
                   {readiness.missingSkillIds.length === 0 ? (
-                    <li className="text-xs text-success">Every core skill is covered.</li>
+                    <li className="text-success text-xs">Every core skill is covered.</li>
                   ) : (
                     readiness.missingSkillIds.map((skillId) => (
-                      <li key={skillId} className="flex items-center gap-1.5 text-xs text-ink/85">
-                        <Target className="h-3 w-3 shrink-0 text-warning" aria-hidden="true" />
+                      <li key={skillId} className="text-ink/85 flex items-center gap-1.5 text-xs">
+                        <Target className="text-warning h-3 w-3 shrink-0" aria-hidden="true" />
                         {SKILL_MAP[skillId]?.name ?? skillId}
                       </li>
                     ))
@@ -286,7 +296,7 @@ export function ProfileView() {
             </div>
           ) : null}
 
-          <div className="mt-4 flex flex-wrap gap-2 border-t border-line/70 pt-4">
+          <div className="border-line/70 mt-4 flex flex-wrap gap-2 border-t pt-4">
             <Badge tone="neutral">
               <Briefcase className="h-3 w-3" aria-hidden="true" />
               {profile.salaryAmbitionLpa} LPA ambition
@@ -304,9 +314,12 @@ export function ProfileView() {
 
           <Link
             href="/roadmap"
-            className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-secondary hover:underline"
+            className="text-secondary mt-4 inline-flex items-center gap-1 text-xs font-semibold hover:underline"
           >
-            Open roadmap {plan && planProgress.total > 0 ? `(${planProgress.done}/${planProgress.total} skills)` : ''}
+            Open roadmap{' '}
+            {plan && planProgress.total > 0
+              ? `(${planProgress.done}/${planProgress.total} skills)`
+              : ''}
             <ArrowRight className="h-3 w-3" aria-hidden="true" />
           </Link>
         </Card>
@@ -342,13 +355,11 @@ export function ProfileView() {
                 const mastery = computeSkillMastery(skillId, completedIds);
                 const entry = plan?.skills.find((item) => item.skillId === skillId);
                 return (
-                  <li key={skillId} className="rounded-xl border border-line bg-surface-2/40 p-3.5">
+                  <li key={skillId} className="border-line bg-surface-2/40 rounded-xl border p-3.5">
                     <div className="flex items-center justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-ink">
-                          {skill.name}
-                        </p>
-                        <p className="text-xs text-muted">
+                        <p className="text-ink truncate text-sm font-semibold">{skill.name}</p>
+                        <p className="text-muted text-xs">
                           {skill.difficulty} · {formatMinutes(skill.estimatedHours * 60)} track
                         </p>
                       </div>
@@ -364,7 +375,7 @@ export function ProfileView() {
                         tone={mastery.percent === 100 ? 'success' : 'primary'}
                         label={`${skill.name} mastery`}
                       />
-                      <span className="shrink-0 text-[11px] font-medium text-muted">
+                      <span className="text-muted shrink-0 text-[11px] font-medium">
                         {mastery.completed}/{mastery.total} missions
                       </span>
                     </div>
@@ -384,9 +395,9 @@ export function ProfileView() {
             <Badge tone="neutral">{selfReported.length}</Badge>
           </div>
           {selfReported.length === 0 ? (
-            <p className="mt-4 text-sm leading-relaxed text-muted">
-              You did not list existing skills during onboarding. Add them any time so the AI
-              mentor can skip what you already know.
+            <p className="text-muted mt-4 text-sm leading-relaxed">
+              You did not list existing skills during onboarding. Add them any time so the AI mentor
+              can skip what you already know.
             </p>
           ) : (
             <ul className="mt-4 flex flex-wrap gap-2">
@@ -395,10 +406,10 @@ export function ProfileView() {
                 return (
                   <li
                     key={skillId}
-                    className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-2/60 py-1.5 pl-3 pr-1.5 text-xs font-medium text-ink"
+                    className="border-line bg-surface-2/60 text-ink inline-flex items-center gap-2 rounded-full border py-1.5 pl-3 pr-1.5 text-xs font-medium"
                   >
                     {SKILL_MAP[skillId]?.name ?? skillId}
-                    <span className="rounded-full bg-bg/60 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-secondary">
+                    <span className="bg-bg/60 text-secondary rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide">
                       {selection?.level ?? 'beginner'}
                     </span>
                   </li>
@@ -408,7 +419,7 @@ export function ProfileView() {
           )}
           <Link
             href="/onboarding"
-            className="mt-4 inline-flex text-xs font-semibold text-secondary hover:underline"
+            className="text-secondary mt-4 inline-flex text-xs font-semibold hover:underline"
           >
             Update skills →
           </Link>
@@ -426,9 +437,7 @@ export function ProfileView() {
               <CardLabel>Completed worlds</CardLabel>
               <CardTitle className="mt-1">World progress</CardTitle>
             </div>
-            <Badge tone="secondary">
-              {visitedWorlds.length} visited
-            </Badge>
+            <Badge tone="secondary">{visitedWorlds.length} visited</Badge>
           </div>
           {worldStats.length === 0 ? (
             <EmptyState
@@ -448,9 +457,12 @@ export function ProfileView() {
                 const percent = Math.round((done.length / world.missions.length) * 100);
                 const cleared = done.length === world.missions.length;
                 return (
-                  <li key={world.id} className="rounded-xl border border-line bg-surface-2/40 p-3.5">
+                  <li
+                    key={world.id}
+                    className="border-line bg-surface-2/40 rounded-xl border p-3.5"
+                  >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="text-sm font-semibold text-ink">{world.title}</p>
+                      <p className="text-ink text-sm font-semibold">{world.title}</p>
                       <div className="flex items-center gap-2">
                         {visited ? <Badge tone="neutral">Visited</Badge> : null}
                         <Badge tone={cleared ? 'success' : 'primary'}>
@@ -458,7 +470,7 @@ export function ProfileView() {
                         </Badge>
                       </div>
                     </div>
-                    <p className="mt-1 text-xs text-muted">{world.subtitle}</p>
+                    <p className="text-muted mt-1 text-xs">{world.subtitle}</p>
                     <Progress
                       className="mt-2.5"
                       value={percent}
@@ -495,19 +507,21 @@ export function ProfileView() {
           ) : (
             <ul className="mt-4 space-y-3">
               {projects.map((project) => (
-                <li key={project.id} className="rounded-xl border border-line bg-surface-2/40 p-4">
+                <li key={project.id} className="border-line bg-surface-2/40 rounded-xl border p-4">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm font-semibold text-ink">{project.title} build</p>
-                    <span className="text-[11px] text-muted">{formatShortDate(project.latest)}</span>
+                    <p className="text-ink text-sm font-semibold">{project.title} build</p>
+                    <span className="text-muted text-[11px]">
+                      {formatShortDate(project.latest)}
+                    </span>
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                  <p className="text-muted mt-1.5 text-xs leading-relaxed">
                     Shipped missions: {project.missions.join(', ')}.
                   </p>
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
                     {project.skills.map((skillId) => (
                       <span
                         key={skillId}
-                        className="rounded-full border border-line bg-bg/50 px-2.5 py-1 text-[11px] font-medium text-ink"
+                        className="border-line bg-bg/50 text-ink rounded-full border px-2.5 py-1 text-[11px] font-medium"
                       >
                         {SKILL_MAP[skillId]?.name ?? skillId}
                       </span>
@@ -522,11 +536,11 @@ export function ProfileView() {
 
       <Card>
         <CardLabel className="flex items-center gap-1.5">
-          <BookOpen className="h-3.5 w-3.5 text-primary-soft" aria-hidden="true" />
+          <BookOpen className="text-primary-soft h-3.5 w-3.5" aria-hidden="true" />
           Learning history
         </CardLabel>
         {history.length === 0 ? (
-          <p className="mt-2 text-sm text-muted">
+          <p className="text-muted mt-2 text-sm">
             Your onboarding, world visits, missions and chats appear here as a timeline.
           </p>
         ) : (
@@ -535,13 +549,13 @@ export function ProfileView() {
               <li key={event.id} className="relative flex gap-3 pb-4 last:pb-0">
                 {index < Math.min(history.length, 16) - 1 ? (
                   <span
-                    className="absolute left-[7px] top-4 h-full w-px bg-line"
+                    className="bg-line absolute left-[7px] top-4 h-full w-px"
                     aria-hidden="true"
                   />
                 ) : null}
                 <span
                   className={cn(
-                    'relative mt-1.5 h-3.5 w-3.5 shrink-0 rounded-full border-2 border-bg',
+                    'border-bg relative mt-1.5 h-3.5 w-3.5 shrink-0 rounded-full border-2',
                     event.type === 'mission'
                       ? 'bg-success'
                       : event.type === 'onboarding'
@@ -553,11 +567,11 @@ export function ProfileView() {
                   aria-hidden="true"
                 />
                 <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
-                  <p className="text-sm text-ink/90">{event.title}</p>
-                  <p className="text-[11px] text-muted">
+                  <p className="text-ink/90 text-sm">{event.title}</p>
+                  <p className="text-muted text-[11px]">
                     {formatRelativeDay(event.at)}
                     {event.xp ? (
-                      <span className="ml-2 font-semibold text-secondary">+{event.xp} XP</span>
+                      <span className="text-secondary ml-2 font-semibold">+{event.xp} XP</span>
                     ) : null}
                   </p>
                 </div>

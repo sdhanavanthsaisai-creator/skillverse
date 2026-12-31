@@ -18,11 +18,11 @@ export default function GlobalError({
   return (
     <div className="mx-auto grid min-h-dvh w-full max-w-xl place-items-center px-4">
       <div className="panel flex w-full flex-col items-center gap-4 p-8 text-center">
-        <span className="grid h-14 w-14 place-items-center rounded-2xl border border-warning/40 bg-warning/10">
-          <AlertTriangle className="h-6 w-6 text-warning" aria-hidden="true" />
+        <span className="border-warning/40 bg-warning/10 grid h-14 w-14 place-items-center rounded-2xl border">
+          <AlertTriangle className="text-warning h-6 w-6" aria-hidden="true" />
         </span>
-        <h1 className="text-2xl font-bold text-ink">This screen hit a snag.</h1>
-        <p className="max-w-md text-sm leading-relaxed text-muted">
+        <h1 className="text-ink text-2xl font-bold">This screen hit a snag.</h1>
+        <p className="text-muted max-w-md text-sm leading-relaxed">
           Reload the screen to continue. If the problem stays, return to your dashboard.
         </p>
         <div className="flex flex-wrap justify-center gap-2">

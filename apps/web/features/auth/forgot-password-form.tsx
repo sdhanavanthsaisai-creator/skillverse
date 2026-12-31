@@ -35,7 +35,9 @@ export function ForgotPasswordForm() {
       );
       setSent(true);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not send the reset email. Try again.');
+      setError(
+        caught instanceof Error ? caught.message : 'Could not send the reset email. Try again.',
+      );
     } finally {
       setLoading(false);
     }
@@ -66,7 +68,7 @@ export function ForgotPasswordForm() {
             <Field label="Email" htmlFor="reset-email">
               <div className="relative">
                 <Mail
-                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+                  className="text-muted pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2"
                   aria-hidden="true"
                 />
                 <Input
@@ -87,9 +89,9 @@ export function ForgotPasswordForm() {
               Send reset link
             </Button>
 
-            <p className="text-center text-sm text-muted">
+            <p className="text-muted text-center text-sm">
               Remembered it?{' '}
-              <Link href="/login" className="font-semibold text-primary-soft hover:underline">
+              <Link href="/login" className="text-primary-soft font-semibold hover:underline">
                 Back to sign in
               </Link>
             </p>

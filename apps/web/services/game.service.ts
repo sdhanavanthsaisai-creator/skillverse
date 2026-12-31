@@ -6,10 +6,7 @@ import type { GenerateWorldResponse } from '@/types/api';
  * Ask the backend for an AI-generated world. The response is validated again
  * on the client before the 3D scene renders it. AI output is never executed.
  */
-export async function generateWorld(
-  prompt: string,
-  signal?: AbortSignal,
-): Promise<WorldSpec> {
+export async function generateWorld(prompt: string, signal?: AbortSignal): Promise<WorldSpec> {
   const response = await apiRequest<GenerateWorldResponse>('/api/game/generate', {
     method: 'POST',
     body: JSON.stringify({ prompt }),

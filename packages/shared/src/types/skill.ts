@@ -1,11 +1,5 @@
 export type ProgrammingLanguage =
-  | 'python'
-  | 'java'
-  | 'c'
-  | 'c++'
-  | 'javascript'
-  | 'html-css'
-  | 'sql';
+  'python' | 'java' | 'c' | 'c++' | 'javascript' | 'html-css' | 'sql';
 
 export type SkillCategory = 'language' | 'core' | 'web' | 'data-ai' | 'systems' | 'career';
 

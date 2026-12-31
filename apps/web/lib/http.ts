@@ -16,7 +16,10 @@ export async function readJson<T>(
   try {
     body = await request.json();
   } catch {
-    return { ok: false, response: apiError(400, 'INVALID_JSON', 'Request body must be valid JSON.') };
+    return {
+      ok: false,
+      response: apiError(400, 'INVALID_JSON', 'Request body must be valid JSON.'),
+    };
   }
 
   const parsed = schema.safeParse(body);

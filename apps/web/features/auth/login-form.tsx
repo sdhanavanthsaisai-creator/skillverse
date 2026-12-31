@@ -39,7 +39,11 @@ export function LoginForm() {
     setLoading('email');
     try {
       await signInWithEmail({ email: email.trim(), password });
-      pushToast({ tone: 'success', title: 'Welcome back!', description: 'Your adventure continues.' });
+      pushToast({
+        tone: 'success',
+        title: 'Welcome back!',
+        description: 'Your adventure continues.',
+      });
       router.push(next);
       router.refresh();
     } catch (caught) {
@@ -68,7 +72,11 @@ export function LoginForm() {
         {!configured ? <FormMessage tone="info">{setupMessage}</FormMessage> : null}
         {error ? <FormMessage tone="error">{error}</FormMessage> : null}
 
-        <GoogleButton onClick={handleGoogle} loading={loading === 'google'} disabled={Boolean(loading)} />
+        <GoogleButton
+          onClick={handleGoogle}
+          loading={loading === 'google'}
+          disabled={Boolean(loading)}
+        />
         <AuthDivider />
 
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
@@ -99,7 +107,7 @@ export function LoginForm() {
               <button
                 type="button"
                 onClick={() => setShowPassword((value) => !value)}
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-muted transition hover:text-ink"
+                className="text-muted hover:text-ink absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 transition"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -110,7 +118,7 @@ export function LoginForm() {
           <div className="flex items-center justify-end">
             <Link
               href="/forgot-password"
-              className="text-xs font-medium text-secondary transition hover:underline"
+              className="text-secondary text-xs font-medium transition hover:underline"
             >
               Forgot password?
             </Link>
@@ -122,9 +130,9 @@ export function LoginForm() {
           </Button>
         </form>
 
-        <p className="text-center text-sm text-muted">
+        <p className="text-muted text-center text-sm">
           New to SkillVerse?{' '}
-          <Link href="/signup" className="font-semibold text-primary-soft hover:underline">
+          <Link href="/signup" className="text-primary-soft font-semibold hover:underline">
             Create an account
           </Link>
         </p>

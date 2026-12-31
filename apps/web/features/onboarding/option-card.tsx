@@ -32,7 +32,7 @@ export function OptionCard({
       )}
     >
       {selected ? (
-        <span className="absolute right-3 top-3 grid h-5 w-5 place-items-center rounded-full bg-primary text-white">
+        <span className="bg-primary absolute right-3 top-3 grid h-5 w-5 place-items-center rounded-full text-white">
           <Check className="h-3 w-3" aria-hidden="true" />
         </span>
       ) : null}

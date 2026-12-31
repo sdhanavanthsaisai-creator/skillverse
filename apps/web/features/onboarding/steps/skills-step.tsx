@@ -51,8 +51,8 @@ export function SkillsStep({ draft, update }: StepProps) {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border border-line bg-surface/60 p-4">
-        <p className="text-sm leading-relaxed text-muted">
+      <div className="border-line bg-surface/60 rounded-2xl border p-4">
+        <p className="text-muted text-sm leading-relaxed">
           Pick the skills you already have and rate each one. Leave everything unselected if you are
           starting fresh. The AI uses this to skip what you know.
         </p>
@@ -60,7 +60,7 @@ export function SkillsStep({ draft, update }: StepProps) {
 
       <div className="relative">
         <Search
-          className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+          className="text-muted pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2"
           aria-hidden="true"
         />
         <Input
@@ -74,7 +74,7 @@ export function SkillsStep({ draft, update }: StepProps) {
           <button
             type="button"
             onClick={() => setQuery('')}
-            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-muted hover:text-ink"
+            className="text-muted hover:text-ink absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2"
             aria-label="Clear search"
           >
             <X className="h-4 w-4" />
@@ -85,13 +85,13 @@ export function SkillsStep({ draft, update }: StepProps) {
       {selectedSkills.length > 0 ? (
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted">
+            <p className="text-muted text-xs font-semibold uppercase tracking-wider">
               Selected ({selectedSkills.length})
             </p>
             <button
               type="button"
               onClick={clearAll}
-              className="text-xs font-medium text-muted transition hover:text-danger"
+              className="text-muted hover:text-danger text-xs font-medium transition"
             >
               Clear all
             </button>
@@ -100,16 +100,16 @@ export function SkillsStep({ draft, update }: StepProps) {
             {selectedSkills.map((skill) => (
               <span
                 key={skill.id}
-                className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 py-1 pl-3 pr-1 text-xs font-medium text-ink"
+                className="border-primary/40 bg-primary/10 text-ink inline-flex items-center gap-2 rounded-full border py-1 pl-3 pr-1 text-xs font-medium"
               >
                 {skill.name}
-                <span className="rounded-full bg-bg/50 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-secondary">
+                <span className="bg-bg/50 text-secondary rounded-full px-1.5 py-0.5 text-[10px] uppercase tracking-wide">
                   {draft.skills[skill.id]}
                 </span>
                 <button
                   type="button"
                   onClick={() => toggleSkill(skill.id)}
-                  className="rounded-full p-1 text-muted transition hover:text-danger"
+                  className="text-muted hover:text-danger rounded-full p-1 transition"
                   aria-label={`Remove ${skill.name}`}
                 >
                   <X className="h-3 w-3" />
@@ -140,15 +140,15 @@ export function SkillsStep({ draft, update }: StepProps) {
                 className="flex w-full items-start justify-between gap-3 text-left"
               >
                 <span className="min-w-0">
-                  <span className="block text-sm font-semibold text-ink">{skill.name}</span>
-                  <span className="mt-0.5 block text-xs leading-relaxed text-muted">
+                  <span className="text-ink block text-sm font-semibold">{skill.name}</span>
+                  <span className="text-muted mt-0.5 block text-xs leading-relaxed">
                     {skill.description}
                   </span>
                 </span>
                 {selected ? (
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary-soft" aria-hidden="true" />
+                  <Check className="text-primary-soft mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 ) : (
-                  <Plus className="mt-0.5 h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
+                  <Plus className="text-muted mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 )}
               </button>
 
@@ -176,8 +176,8 @@ export function SkillsStep({ draft, update }: StepProps) {
           );
         })}
         {filtered.length === 0 ? (
-          <div className="col-span-full flex flex-col items-center gap-2 rounded-2xl border border-dashed border-line p-6 text-center">
-            <p className="text-sm text-muted">No skill matches “{query}”.</p>
+          <div className="border-line col-span-full flex flex-col items-center gap-2 rounded-2xl border border-dashed p-6 text-center">
+            <p className="text-muted text-sm">No skill matches “{query}”.</p>
             <Button variant="outline" size="sm" onClick={() => setQuery('')}>
               Clear search
             </Button>
@@ -186,7 +186,7 @@ export function SkillsStep({ draft, update }: StepProps) {
       </div>
 
       {draft.careerGoalId && CAREER_MAP[draft.careerGoalId] ? (
-        <p className="text-xs text-muted">
+        <p className="text-muted text-xs">
           Tip: skills required for {CAREER_MAP[draft.careerGoalId]?.title} are included in your
           roadmap even if you skip them here.
         </p>

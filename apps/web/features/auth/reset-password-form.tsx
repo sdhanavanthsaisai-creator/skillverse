@@ -36,14 +36,19 @@ export function ResetPasswordForm() {
       setPassword('');
       setConfirm('');
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Could not update the password. Try again.');
+      setError(
+        caught instanceof Error ? caught.message : 'Could not update the password. Try again.',
+      );
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <AuthCard title="Choose a new password" subtitle="Set a new password for your SkillVerse account.">
+    <AuthCard
+      title="Choose a new password"
+      subtitle="Set a new password for your SkillVerse account."
+    >
       <div className="space-y-4">
         {!configured ? <FormMessage tone="info">{setupMessage}</FormMessage> : null}
         {!authLoading && configured && !user ? (

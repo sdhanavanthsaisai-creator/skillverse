@@ -38,9 +38,9 @@ export function profileSummaryForPrompt(profile: StudentProfile | null): string 
 export function isProfileComplete(profile: StudentProfile | null): boolean {
   return Boolean(
     profile &&
-      profile.onboardingCompleted &&
-      profile.fullName.trim().length > 1 &&
-      profile.careerGoalId &&
-      CAREER_MAP[profile.careerGoalId],
+    profile.onboardingCompleted &&
+    profile.fullName.trim().length > 1 &&
+    profile.careerGoalId &&
+    CAREER_MAP[profile.careerGoalId],
   );
 }

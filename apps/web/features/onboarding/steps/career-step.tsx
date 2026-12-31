@@ -8,7 +8,7 @@ import type { StepProps } from '../types';
 export function CareerStep({ draft, update }: StepProps) {
   return (
     <div className="space-y-5">
-      <p className="text-sm leading-relaxed text-muted">
+      <p className="text-muted text-sm leading-relaxed">
         Which role are you working toward? You can change this later, and the AI roadmap will adapt.
       </p>
 
@@ -33,11 +33,11 @@ export function CareerStep({ draft, update }: StepProps) {
               >
                 <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
               </span>
-              <span className="mt-3 block text-sm font-bold text-ink">{career.title}</span>
-              <span className="mt-1 block text-xs leading-relaxed text-muted">
+              <span className="text-ink mt-3 block text-sm font-bold">{career.title}</span>
+              <span className="text-muted mt-1 block text-xs leading-relaxed">
                 {career.description}
               </span>
-              <span className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium text-muted">
+              <span className="text-muted mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium">
                 <span className="text-secondary">
                   {career.salaryRangeLpa[0]}–{career.salaryRangeLpa[1]} LPA target
                 </span>

@@ -199,30 +199,69 @@ export function PlayerController({
       // Jump / fall pose.
       const jumpLerp = 1 - Math.exp(-delta * 18);
       if (leftArmRef.current) {
-        leftArmRef.current.rotation.x = THREE.MathUtils.lerp(leftArmRef.current.rotation.x, -2.1, jumpLerp);
+        leftArmRef.current.rotation.x = THREE.MathUtils.lerp(
+          leftArmRef.current.rotation.x,
+          -2.1,
+          jumpLerp,
+        );
       }
       if (rightArmRef.current) {
-        rightArmRef.current.rotation.x = THREE.MathUtils.lerp(rightArmRef.current.rotation.x, -2.1, jumpLerp);
+        rightArmRef.current.rotation.x = THREE.MathUtils.lerp(
+          rightArmRef.current.rotation.x,
+          -2.1,
+          jumpLerp,
+        );
       }
       if (leftLegRef.current) {
-        leftLegRef.current.rotation.x = THREE.MathUtils.lerp(leftLegRef.current.rotation.x, 0.25, jumpLerp);
+        leftLegRef.current.rotation.x = THREE.MathUtils.lerp(
+          leftLegRef.current.rotation.x,
+          0.25,
+          jumpLerp,
+        );
       }
       if (rightLegRef.current) {
-        rightLegRef.current.rotation.x = THREE.MathUtils.lerp(rightLegRef.current.rotation.x, -0.25, jumpLerp);
+        rightLegRef.current.rotation.x = THREE.MathUtils.lerp(
+          rightLegRef.current.rotation.x,
+          -0.25,
+          jumpLerp,
+        );
       }
     } else {
-      if (leftLegRef.current) leftLegRef.current.rotation.x = THREE.MathUtils.lerp(leftLegRef.current.rotation.x, 0, relax);
-      if (rightLegRef.current) rightLegRef.current.rotation.x = THREE.MathUtils.lerp(rightLegRef.current.rotation.x, 0, relax);
-      if (leftArmRef.current) leftArmRef.current.rotation.x = THREE.MathUtils.lerp(leftArmRef.current.rotation.x, 0, relax);
-      if (rightArmRef.current) rightArmRef.current.rotation.x = THREE.MathUtils.lerp(rightArmRef.current.rotation.x, 0, relax);
-      if (bodyRef.current) bodyRef.current.position.y = THREE.MathUtils.lerp(bodyRef.current.position.y, 0, relax);
+      if (leftLegRef.current)
+        leftLegRef.current.rotation.x = THREE.MathUtils.lerp(
+          leftLegRef.current.rotation.x,
+          0,
+          relax,
+        );
+      if (rightLegRef.current)
+        rightLegRef.current.rotation.x = THREE.MathUtils.lerp(
+          rightLegRef.current.rotation.x,
+          0,
+          relax,
+        );
+      if (leftArmRef.current)
+        leftArmRef.current.rotation.x = THREE.MathUtils.lerp(
+          leftArmRef.current.rotation.x,
+          0,
+          relax,
+        );
+      if (rightArmRef.current)
+        rightArmRef.current.rotation.x = THREE.MathUtils.lerp(
+          rightArmRef.current.rotation.x,
+          0,
+          relax,
+        );
+      if (bodyRef.current)
+        bodyRef.current.position.y = THREE.MathUtils.lerp(bodyRef.current.position.y, 0, relax);
     }
 
     // Track the nearest interactable every ~100 ms and update the store only on change.
     interactTimer.current += delta;
     if (interactTimer.current >= 0.1) {
       interactTimer.current = 0;
-      const nearest = blocked ? null : findNearestInteractable(state.x, state.z, candidates, INTERACT_RADIUS);
+      const nearest = blocked
+        ? null
+        : findNearestInteractable(state.x, state.z, candidates, INTERACT_RADIUS);
       const current = store.nearby;
       const changed =
         (nearest?.id ?? null) !== (current?.id ?? null) ||

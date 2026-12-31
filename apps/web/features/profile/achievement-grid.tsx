@@ -51,7 +51,9 @@ export function AchievementGrid({ unlocked }: { unlocked: string[] }) {
                 <span
                   className={cn(
                     'grid h-11 w-11 place-items-center rounded-xl border',
-                    isUnlocked ? TIER_ICON[achievement.tier] : 'border-line bg-surface-2 text-muted',
+                    isUnlocked
+                      ? TIER_ICON[achievement.tier]
+                      : 'border-line bg-surface-2 text-muted',
                   )}
                 >
                   {isUnlocked ? (
@@ -68,7 +70,7 @@ export function AchievementGrid({ unlocked }: { unlocked: string[] }) {
                 <p className={cn('text-sm font-bold', isUnlocked ? 'text-ink' : 'text-muted')}>
                   {achievement.title}
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-muted">{achievement.description}</p>
+                <p className="text-muted mt-1 text-xs leading-relaxed">{achievement.description}</p>
               </div>
               <p
                 className={cn(

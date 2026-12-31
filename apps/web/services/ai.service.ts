@@ -1,11 +1,6 @@
 import type { StudentProfile } from '@skillverse/shared';
 import { apiRequest, ApiClientError } from '@/lib/api';
-import type {
-  AiHintRequest,
-  AiHintResponse,
-  ChatMeta,
-  ChatTurn,
-} from '@/types/api';
+import type { AiHintRequest, AiHintResponse, ChatMeta, ChatTurn } from '@/types/api';
 
 export interface ChatStreamHandlers {
   onDelta: (text: string) => void;

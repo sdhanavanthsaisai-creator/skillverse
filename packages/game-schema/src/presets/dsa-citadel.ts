@@ -28,7 +28,8 @@ export const DSA_CITADEL_WORLD: WorldSpec = worldSchema.parse({
       role: 'Keeper of Patterns',
       color: '#7057FF',
       position: [-4.5, 2.5],
-      greeting: 'The gate asks for two numbers that reach a target. Brute force is slow. Think in maps.',
+      greeting:
+        'The gate asks for two numbers that reach a target. Brute force is slow. Think in maps.',
       missionId: 'dsa-two-sum',
     },
     {
@@ -73,7 +74,8 @@ export const DSA_CITADEL_WORLD: WorldSpec = worldSchema.parse({
       dialogue: {
         offer:
           'Return the indices of the two numbers that add up to the target. A hash map finds them in one pass.',
-        inProgress: 'The gate rejects your answer. Check the order of indices and repeated numbers.',
+        inProgress:
+          'The gate rejects your answer. Check the order of indices and repeated numbers.',
         completed: 'One pass, two indices, zero wasted steps. The gate remembers your pattern.',
       },
       challenge: {
@@ -102,7 +104,12 @@ function twoSum(nums, target) {
 }`,
         entryPoint: 'twoSum',
         tests: [
-          { id: 't1', description: 'Classic pair at the start', input: [[2, 7, 11, 15], 9], expected: [0, 1] },
+          {
+            id: 't1',
+            description: 'Classic pair at the start',
+            input: [[2, 7, 11, 15], 9],
+            expected: [0, 1],
+          },
           { id: 't2', description: 'Pair in the middle', input: [[3, 2, 4], 6], expected: [1, 2] },
           { id: 't3', description: 'Repeated numbers', input: [[3, 3], 6], expected: [0, 1] },
           {
@@ -159,7 +166,12 @@ function isPalindrome(text) {
         entryPoint: 'isPalindrome',
         tests: [
           { id: 't1', description: 'Simple word', input: ['racecar'], expected: true },
-          { id: 't2', description: 'Spaces and mixed case', input: ['Never odd or even'], expected: true },
+          {
+            id: 't2',
+            description: 'Spaces and mixed case',
+            input: ['Never odd or even'],
+            expected: true,
+          },
           { id: 't3', description: 'Not a palindrome', input: ['hello'], expected: false },
           { id: 't4', description: 'Empty text', input: [''], expected: true },
           {
@@ -215,7 +227,12 @@ function binarySearch(sorted, target) {
 }`,
         entryPoint: 'binarySearch',
         tests: [
-          { id: 't1', description: 'Target near the end', input: [[1, 3, 5, 7, 9], 7], expected: 3 },
+          {
+            id: 't1',
+            description: 'Target near the end',
+            input: [[1, 3, 5, 7, 9], 7],
+            expected: 3,
+          },
           { id: 't2', description: 'Missing target', input: [[1, 3, 5, 7, 9], 2], expected: -1 },
           { id: 't3', description: 'Empty array', input: [[], 1], expected: -1 },
           { id: 't4', description: 'Single element', input: [[5], 5], expected: 0 },

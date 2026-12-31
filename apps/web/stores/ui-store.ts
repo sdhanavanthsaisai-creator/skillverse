@@ -35,5 +35,6 @@ export const useUiStore = create<UiStore>()((set) => ({
       toast.tone === 'achievement' ? 5200 : 3800,
     );
   },
-  dismissToast: (id) => set((state) => ({ toasts: state.toasts.filter((toast) => toast.id !== id) })),
+  dismissToast: (id) =>
+    set((state) => ({ toasts: state.toasts.filter((toast) => toast.id !== id) })),
 }));

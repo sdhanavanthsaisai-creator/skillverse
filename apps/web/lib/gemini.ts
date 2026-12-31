@@ -130,7 +130,9 @@ export async function generateGeminiContent(request: GeminiRequest): Promise<Gem
     }
     const detail = payload.error?.message;
     throw new GeminiError(
-      detail ? `Gemini request failed: ${detail}` : `Gemini request failed with status ${response.status}.`,
+      detail
+        ? `Gemini request failed: ${detail}`
+        : `Gemini request failed with status ${response.status}.`,
       502,
       'AI_REQUEST_FAILED',
     );

@@ -117,11 +117,11 @@ export function DashboardView() {
           description="Your player hub becomes personal after a quick six-step onboarding. It powers your roadmap, missions and AI mentor."
         />
         <Card className="mx-auto max-w-2xl text-center">
-          <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-primary/35 bg-primary/15 text-primary-soft">
+          <span className="border-primary/35 bg-primary/15 text-primary-soft mx-auto grid h-14 w-14 place-items-center rounded-2xl border">
             <Compass className="h-6 w-6" aria-hidden="true" />
           </span>
-          <h2 className="mt-4 text-xl font-bold text-ink">Build your career roadmap first</h2>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">
+          <h2 className="text-ink mt-4 text-xl font-bold">Build your career roadmap first</h2>
+          <p className="text-muted mx-auto mt-2 max-w-md text-sm leading-relaxed">
             Tell us your college year, existing skills and career goal. Then the AI can map your
             path and send you into the right world.
           </p>
@@ -131,7 +131,7 @@ export function DashboardView() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>
             <ButtonLink href="/world" variant="outline">
-              <Gamepad2 className="h-4 w-4 text-secondary" aria-hidden="true" />
+              <Gamepad2 className="text-secondary h-4 w-4" aria-hidden="true" />
               Explore the 3D world
             </ButtonLink>
           </div>
@@ -195,7 +195,7 @@ export function DashboardView() {
               Continue Adventure
             </ButtonLink>
             <ButtonLink href="/assistant" variant="outline">
-              <Sparkles className="h-4 w-4 text-secondary" aria-hidden="true" />
+              <Sparkles className="text-secondary h-4 w-4" aria-hidden="true" />
               Ask AI Mentor
             </ButtonLink>
           </>
@@ -220,14 +220,20 @@ export function DashboardView() {
           icon={Flame}
           label="Daily streak"
           value={`${streak} day${streak === 1 ? '' : 's'}`}
-          hint={lastActiveDay === toDayKey(new Date()) ? 'Active today' : 'Complete one mission today'}
+          hint={
+            lastActiveDay === toDayKey(new Date()) ? 'Active today' : 'Complete one mission today'
+          }
           accent="text-warning"
         />
         <StatCard
           icon={Target}
           label="Career readiness"
           value={`${readiness.percent}%`}
-          hint={career ? `${readiness.coveredSkillIds.length}/${career.requiredSkillIds.length} core skills` : 'Set a career goal'}
+          hint={
+            career
+              ? `${readiness.coveredSkillIds.length}/${career.requiredSkillIds.length} core skills`
+              : 'Set a career goal'
+          }
           accent="text-success"
         />
       </div>
@@ -245,20 +251,18 @@ export function DashboardView() {
                 {plan.source === 'ai' ? 'AI personalized' : 'Starter curriculum'}
               </Badge>
             </div>
-            <p className="mt-2 text-sm leading-relaxed text-muted">{plan.summary}</p>
+            <p className="text-muted mt-2 text-sm leading-relaxed">{plan.summary}</p>
 
             <div className="mt-4 flex items-center gap-3">
               <Progress value={planProgress.percent} tone="secondary" label="Roadmap progress" />
-              <span className="shrink-0 text-xs font-semibold text-ink">
+              <span className="text-ink shrink-0 text-xs font-semibold">
                 {planProgress.done}/{planProgress.total} skills
               </span>
             </div>
 
             {nextSkills.length > 0 ? (
               <div className="mt-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-muted">
-                  Up next
-                </p>
+                <p className="text-muted text-xs font-semibold uppercase tracking-wider">Up next</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {nextSkills.map((entry) => {
                     const skill = SKILL_MAP[entry.skillId];
@@ -266,7 +270,7 @@ export function DashboardView() {
                       <Link
                         key={entry.skillId}
                         href="/roadmap"
-                        className="inline-flex items-center gap-2 rounded-full border border-primary/35 bg-primary/10 px-3 py-1.5 text-xs font-medium text-ink transition hover:border-primary"
+                        className="border-primary/35 bg-primary/10 text-ink hover:border-primary inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition"
                       >
                         {skill ? skill.name : entry.skillId}
                         <span className="text-muted">
@@ -278,7 +282,7 @@ export function DashboardView() {
                 </div>
               </div>
             ) : (
-              <p className="mt-4 text-sm text-success">
+              <p className="text-success mt-4 text-sm">
                 You already cover every skill on this path. Prove them in missions.
               </p>
             )}
@@ -303,16 +307,16 @@ export function DashboardView() {
                   <CardTitle>{nextMission.mission.title}</CardTitle>
                   <Badge tone="primary">{nextMission.world.title}</Badge>
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
+                <p className="text-muted mt-2 text-sm leading-relaxed">
                   {nextMission.mission.summary}
                 </p>
-                <p className="mt-3 text-sm text-ink">
+                <p className="text-ink mt-3 text-sm">
                   <span className="text-muted">Objective:</span> {nextMission.mission.objective}
                 </p>
-                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
+                <div className="text-muted mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
                   <span className="capitalize">{nextMission.mission.difficulty}</span>
                   <span>{formatMinutes(nextMission.mission.estimatedMinutes)}</span>
-                  <span className="font-semibold text-secondary">
+                  <span className="text-secondary font-semibold">
                     +{nextMission.mission.xpReward} XP
                   </span>
                   <span>{nextMission.mission.challenge.language}</span>
@@ -350,7 +354,10 @@ export function DashboardView() {
                 <CardLabel>Skill progress</CardLabel>
                 <CardTitle className="mt-1">Roadmap skills</CardTitle>
               </div>
-              <Link href="/roadmap" className="text-xs font-semibold text-secondary hover:underline">
+              <Link
+                href="/roadmap"
+                className="text-secondary text-xs font-semibold hover:underline"
+              >
                 Full graph →
               </Link>
             </div>
@@ -361,9 +368,12 @@ export function DashboardView() {
                 const mastery = computeSkillMastery(skill.id, completedMissionIds);
                 const isKnown = entry.status === 'known';
                 return (
-                  <li key={entry.skillId} className="rounded-xl border border-line bg-surface-2/40 p-3.5">
+                  <li
+                    key={entry.skillId}
+                    className="border-line bg-surface-2/40 rounded-xl border p-3.5"
+                  >
                     <div className="flex items-center justify-between gap-3">
-                      <p className="text-sm font-semibold text-ink">{skill.name}</p>
+                      <p className="text-ink text-sm font-semibold">{skill.name}</p>
                       <Badge
                         tone={
                           entry.status === 'known'
@@ -387,12 +397,12 @@ export function DashboardView() {
                           tone={mastery.percent === 100 ? 'success' : 'primary'}
                           label={`${skill.name} mission progress`}
                         />
-                        <span className="shrink-0 text-[11px] font-medium text-muted">
+                        <span className="text-muted shrink-0 text-[11px] font-medium">
                           {mastery.completed}/{mastery.total} missions
                         </span>
                       </div>
                     ) : (
-                      <p className="mt-1.5 text-xs text-muted">
+                      <p className="text-muted mt-1.5 text-xs">
                         {isKnown
                           ? 'Self-reported skill. No playable mission for this skill yet.'
                           : 'No playable mission yet. Concepts are on your roadmap.'}
@@ -420,21 +430,20 @@ export function DashboardView() {
                 className="py-6"
               />
             ) : (
-              <ul className="mt-3 divide-y divide-line/70">
+              <ul className="divide-line/70 mt-3 divide-y">
                 {recentMissions.map((mission) => (
                   <li key={mission.missionId} className="flex items-center gap-3 py-3">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-success/35 bg-success/10 text-success">
+                    <span className="border-success/35 bg-success/10 text-success grid h-9 w-9 shrink-0 place-items-center rounded-xl border">
                       <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold text-ink">{mission.title}</p>
-                      <p className="text-xs text-muted">
-                        {formatRelativeDay(mission.completedAt)} · {mission.skillIds
-                          .map((id) => SKILL_MAP[id]?.name ?? id)
-                          .join(', ')}
+                      <p className="text-ink truncate text-sm font-semibold">{mission.title}</p>
+                      <p className="text-muted text-xs">
+                        {formatRelativeDay(mission.completedAt)} ·{' '}
+                        {mission.skillIds.map((id) => SKILL_MAP[id]?.name ?? id).join(', ')}
                       </p>
                     </div>
-                    <span className="shrink-0 text-xs font-semibold text-secondary">
+                    <span className="text-secondary shrink-0 text-xs font-semibold">
                       +{mission.xpEarned} XP
                     </span>
                   </li>
@@ -445,31 +454,29 @@ export function DashboardView() {
         </div>
 
         <div className="space-y-4">
-          <PlayerCard
-            profile={profile}
-            xp={xp}
-            streak={streak}
-            lastActiveDay={lastActiveDay}
-          />
+          <PlayerCard profile={profile} xp={xp} streak={streak} lastActiveDay={lastActiveDay} />
           <WeeklyActivityChart data={weekly} />
           <AchievementsCard unlocked={achievements} />
           <Card className="hidden lg:block">
             <CardLabel>Learning log</CardLabel>
             {history.length === 0 ? (
-              <p className="mt-2 text-sm text-muted">
+              <p className="text-muted mt-2 text-sm">
                 Your onboarding, world visits and missions appear here.
               </p>
             ) : (
               <ul className="mt-3 space-y-2.5">
                 {history.slice(0, 5).map((event) => (
                   <li key={event.id} className="flex items-start gap-2.5 text-xs">
-                    <BookOpen className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted" aria-hidden="true" />
-                    <span className="min-w-0 flex-1 text-ink">
+                    <BookOpen
+                      className="text-muted mt-0.5 h-3.5 w-3.5 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span className="text-ink min-w-0 flex-1">
                       {event.title}
-                      <span className="block text-muted">{formatRelativeDay(event.at)}</span>
+                      <span className="text-muted block">{formatRelativeDay(event.at)}</span>
                     </span>
                     {event.xp ? (
-                      <span className="shrink-0 font-semibold text-secondary">+{event.xp} XP</span>
+                      <span className="text-secondary shrink-0 font-semibold">+{event.xp} XP</span>
                     ) : null}
                   </li>
                 ))}

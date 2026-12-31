@@ -10,12 +10,14 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
 
   while (match !== null) {
     if (match.index > lastIndex) {
-      nodes.push(<Fragment key={`${keyPrefix}-t${index++}`}>{text.slice(lastIndex, match.index)}</Fragment>);
+      nodes.push(
+        <Fragment key={`${keyPrefix}-t${index++}`}>{text.slice(lastIndex, match.index)}</Fragment>,
+      );
     }
     const token = match[0];
     if (token.startsWith('**')) {
       nodes.push(
-        <strong key={`${keyPrefix}-b${index++}`} className="font-semibold text-ink">
+        <strong key={`${keyPrefix}-b${index++}`} className="text-ink font-semibold">
           {token.slice(2, -2)}
         </strong>,
       );
@@ -23,7 +25,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
       nodes.push(
         <code
           key={`${keyPrefix}-c${index++}`}
-          className="rounded bg-bg/70 px-1.5 py-0.5 font-mono text-[0.85em] text-secondary"
+          className="bg-bg/70 text-secondary rounded px-1.5 py-0.5 font-mono text-[0.85em]"
         >
           {token.slice(1, -1)}
         </code>,
@@ -49,7 +51,10 @@ export function RichText({ content }: { content: string }) {
       <ul key={key} className="my-2 space-y-1.5">
         {listItems.map((item, itemIndex) => (
           <li key={itemIndex} className="flex gap-2.5">
-            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-secondary" aria-hidden="true" />
+            <span
+              className="bg-secondary mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
+              aria-hidden="true"
+            />
             <span>{renderInline(item, `${key}-${itemIndex}`)}</span>
           </li>
         ))}
@@ -77,7 +82,7 @@ export function RichText({ content }: { content: string }) {
     if (numbered) {
       blocks.push(
         <p key={`num-${lineIndex}`} className="my-1.5 flex gap-2.5">
-          <span className="font-semibold text-secondary">{numbered[1]}.</span>
+          <span className="text-secondary font-semibold">{numbered[1]}.</span>
           <span>{renderInline(numbered[2] ?? '', `num-${lineIndex}`)}</span>
         </p>,
       );
@@ -87,7 +92,7 @@ export function RichText({ content }: { content: string }) {
     const heading = line.match(/^#{1,4}\s+(.*)$/);
     if (heading) {
       blocks.push(
-        <p key={`head-${lineIndex}`} className="mt-3 text-sm font-bold text-ink">
+        <p key={`head-${lineIndex}`} className="text-ink mt-3 text-sm font-bold">
           {renderInline(heading[1] ?? '', `head-${lineIndex}`)}
         </p>,
       );
@@ -103,5 +108,5 @@ export function RichText({ content }: { content: string }) {
 
   flushList('list-last');
 
-  return <div className="text-sm leading-relaxed text-ink/90">{blocks}</div>;
+  return <div className="text-ink/90 text-sm leading-relaxed">{blocks}</div>;
 }

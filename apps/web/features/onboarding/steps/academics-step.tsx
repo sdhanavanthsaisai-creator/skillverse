@@ -39,8 +39,8 @@ export function AcademicsStep({ draft, update }: StepProps) {
       </div>
 
       <div>
-        <p className="text-sm font-medium text-ink">Current academic year</p>
-        <p className="mt-1 text-xs text-muted">This sets the pace of your roadmap.</p>
+        <p className="text-ink text-sm font-medium">Current academic year</p>
+        <p className="text-muted mt-1 text-xs">This sets the pace of your roadmap.</p>
         <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {YEARS.map((year) => (
             <OptionCard
@@ -49,8 +49,8 @@ export function AcademicsStep({ draft, update }: StepProps) {
               onClick={() => update({ academicYear: year.value })}
               className="p-4 pr-10"
             >
-              <span className="block text-sm font-bold text-ink">{year.label}</span>
-              <span className="mt-0.5 block text-xs text-muted">{year.hint}</span>
+              <span className="text-ink block text-sm font-bold">{year.label}</span>
+              <span className="text-muted mt-0.5 block text-xs">{year.hint}</span>
             </OptionCard>
           ))}
         </div>

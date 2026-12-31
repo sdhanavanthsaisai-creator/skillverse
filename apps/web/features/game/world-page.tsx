@@ -19,9 +19,9 @@ const GameCanvas = dynamic(() => import('./game-canvas'), {
   loading: () => (
     <div className="absolute inset-0 grid place-items-center bg-[#0B0F22]">
       <div className="flex flex-col items-center gap-3">
-        <Loader2 className="h-7 w-7 animate-spin text-secondary" aria-hidden="true" />
-        <p className="text-sm font-medium text-ink">Building voxel world...</p>
-        <p className="text-xs text-muted">Loading terrain, NPCs and mission beacons.</p>
+        <Loader2 className="text-secondary h-7 w-7 animate-spin" aria-hidden="true" />
+        <p className="text-ink text-sm font-medium">Building voxel world...</p>
+        <p className="text-muted text-xs">Loading terrain, NPCs and mission beacons.</p>
       </div>
     </div>
   ),
@@ -114,7 +114,7 @@ export function WorldPage() {
   }
 
   return (
-    <div className="relative h-[calc(100dvh-132px)] min-h-[560px] overflow-hidden rounded-3xl border border-line/80 bg-[#0B0F22] shadow-card">
+    <div className="border-line/80 shadow-card relative h-[calc(100dvh-132px)] min-h-[560px] overflow-hidden rounded-3xl border bg-[#0B0F22]">
       <div className="absolute inset-0">
         <ErrorBoundary>
           <GameCanvas key={world.id} world={world} />
