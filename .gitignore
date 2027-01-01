@@ -26,3 +26,9 @@ build/
 Thumbs.db
 *.log
 coverage/
+
+# Test output
+test-results/
+playwright-report/
+blob-report/
+.playwright/

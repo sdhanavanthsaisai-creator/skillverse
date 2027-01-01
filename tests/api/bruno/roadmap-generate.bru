@@ -1,0 +1,41 @@
+meta {
+  name: Generate roadmap
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/roadmap
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "profile": {
+      "fullName": "Asha Test",
+      "avatarId": "nova",
+      "college": "State Tech",
+      "degree": "B.Tech CSE",
+      "academicYear": "2",
+      "skills": [{ "skillId": "python-basics", "level": "beginner" }],
+      "careerGoalId": "ai-engineer",
+      "salaryAmbitionLpa": 18,
+      "preferences": {
+        "pace": "steady",
+        "styles": ["hands-on"],
+        "dailyMinutes": 45,
+        "gamingExperience": "some"
+      },
+      "onboardingCompleted": true,
+      "updatedAt": "2026-12-31T12:00:00.000Z"
+    },
+    "completedMissionIds": []
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.roadmap.careerGoalId: eq ai-engineer
+  res.body.roadmap.source: in ai, catalog
+}
