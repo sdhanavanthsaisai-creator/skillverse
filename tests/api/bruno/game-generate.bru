@@ -1,0 +1,24 @@
+meta {
+  name: Generate world
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/game/generate
+  body: json
+  auth: none
+}
+
+body:json {
+  { "prompt": "a crystal observatory under the aurora" }
+}
+
+docs {
+  Without GEMINI_API_KEY this returns 503 AI_NOT_CONFIGURED.
+  With a key it returns 200 { world: WorldSpec } or 502 INVALID_WORLD.
+}
+
+assert {
+  res.status: in 200, 502, 503
+}

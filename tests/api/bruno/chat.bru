@@ -1,0 +1,28 @@
+meta {
+  name: AI chat (SSE)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/ai/chat
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "messages": [{ "role": "user", "content": "What should I learn first for an AI role?" }],
+    "profile": null
+  }
+}
+
+docs {
+  Without GEMINI_API_KEY this returns 503 AI_NOT_CONFIGURED.
+  With a key it returns 200 text/event-stream with delta, meta and done events.
+  Both results are valid during local setup.
+}
+
+assert {
+  res.status: in 200, 503
+}

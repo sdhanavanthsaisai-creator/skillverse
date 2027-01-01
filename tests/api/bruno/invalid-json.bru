@@ -1,0 +1,20 @@
+meta {
+  name: Invalid JSON body
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/roadmap
+  body: json
+  auth: none
+}
+
+body:json {
+  this is not json
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq INVALID_JSON
+}
