@@ -191,11 +191,27 @@ from a prompt. It requires `GEMINI_API_KEY`.
 
 ---
 
+## Testing
+
+```bash
+npm run test          # Vitest unit tests (level math, roadmap, voxel engine, world schema)
+npm run test:e2e      # Playwright browser tests against http://localhost:3000
+npm run test:e2e:ui   # Playwright interactive mode (optional)
+```
+
+Playwright needs its browser once: `npx playwright install chromium`. It starts the dev server
+itself, or reuses one already running on port 3000. The API test collection is in
+`tests/api/bruno` (open it with Bruno).
+
+---
+
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [API contract](docs/API_CONTRACT.md)
 - [Database schema](docs/DATABASE_SCHEMA.md)
+- [Team plan and four-day schedule](docs/TEAM_PLAN.md)
+- [QA plan and release checklist](docs/QA_PLAN.md)
 - [Contributing guide](CONTRIBUTING.md)
 
 ---
